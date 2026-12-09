@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>인생역전 입시진로컨설팅 × 특색대학·이색학과 입시포털</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR & Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Pretendard"', '"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F172A',
+              deep: '#1E3A8A',
+              gold: '#D97706',
+              amber: '#F59E0B',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      word-break: keep-all;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .tab-fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 최상단 공지 & 빠른 상담 유도 바 -->
+  <div class="bg-slate-950 text-slate-200 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5">
+      <div class="flex items-center gap-2 text-center sm:text-left">
+        <span class="bg-amber-500 text-slate-950 font-extrabold px-2 py-0.5 rounded text-[11px] shrink-0">2027 대입 전략 통합 플랫폼</span>
+        <span>내신 4~8등급 역전 합격 로드맵 × 전국 특성화 대학(수시 1·2차 / 정시 가·나·다군·비수능) 완벽 분석</span>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="https://open.kakao.com/o/sCPL5H0i" target="_blank" rel="noopener noreferrer" class="bg-[#FEE500] hover:bg-[#FDD835] text-[#3C1E1E] font-extrabold px-2.5 py-0.5 rounded text-[11px] flex items-center gap-1 transition-colors shadow-sm">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.85 5.31 4.65 6.72-.15.56-.97 3.61-1 3.79 0 .06.02.12.07.16.05.04.11.05.17.03.23-.04 4.19-2.77 4.86-3.23.41.06.83.09 1.25.09 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+          </svg>
+          <span>카톡 오픈채팅 상담</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- GNB (Global Navigation Bar) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 lg:py-0 lg:h-20 gap-3">
+        <!-- 통합 브랜드 로고 -->
+        <div class="flex items-center justify-between">
+          <button onclick="switchMainTab('home')" class="flex items-center gap-3 text-left group">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-amber-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform shrink-0">
+              <i data-lucide="trending-up" class="w-6 h-6 text-amber-300"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-extrabold tracking-wide text-amber-600 uppercase">Life-Turnaround Admissions</span>
+                <span class="hidden sm:inline-block text-[10px] font-bold px-1.5 py-0.2 rounded bg-slate-100 text-slate-600">수시·정시 통합</span>
+              </div>
+              <h1 class="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-tight">
+                인생역전 입시진로컨설팅 <span class="text-amber-600">×</span> <span class="text-blue-900">특색대학 포털</span>
+              </h1>
+            </div>
+          </button>
+
+          <!-- 모바일 우측 퀵 버튼 -->
+          <div class="flex items-center gap-1.5 lg:hidden">
+            <a href="https://open.kakao.com/o/sCPL5H0i" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 오픈채팅 상담" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#FEE500] hover:bg-[#FDD835] text-[#3C1E1E] text-xs font-extrabold shadow-sm">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.85 5.31 4.65 6.72-.15.56-.97 3.61-1 3.79 0 .06.02.12.07.16.05.04.11.05.17.03.23-.04 4.19-2.77 4.86-3.23.41.06.83.09 1.25.09 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+              </svg>
+              <span>카톡상담</span>
+            </a>
+            <button onclick="openCompareModal()" class="relative inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">
+              <i data-lucide="layers" class="w-3.5 h-3.5 text-blue-700"></i>
+              <span>비교함</span>
+              <span id="mobileCompareBadge" class="bg-blue-700 text-white text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5대 핵심 네비게이션 탭 -->
+        <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" aria-label="통합 포털 주요 메뉴">
+          <button id="nav-home" onclick="switchMainTab('home')" class="gnb-btn active whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center gap-1.5 bg-slate-900 text-white shadow-sm">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-amber-400"></i>
+            <span>1. 홈 · 통합 대시보드</span>
+          </button>
+          <button id="nav-explore" onclick="switchMainTab('explore')" class="gnb-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+            <i data-lucide="building-2" class="w-4 h-4 text-blue-700"></i>
+            <span>2. 특색대학 · 이색학과</span>
+          </button>
+          <button id="nav-susi" onclick="switchMainTab('susi')" class="gnb-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>3. 수시 모집 가이드</span>
+          </button>
+          <button id="nav-jeongsi" onclick="switchMainTab('jeongsi')" class="gnb-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            <span>4. 정시 모집 가이드</span>
+          </button>
+          <button id="nav-consulting" onclick="switchMainTab('consulting')" class="gnb-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+            <span>5. 1:1 컨설팅 · 합격 진단</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 컨테이너 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-28">
+
+    <!-- ===================================================================== -->
+    <!-- [TAB 1] 홈 · 통합 대시보드 (Home & Consulting Overview) -->
+    <!-- ===================================================================== -->
+    <section id="tab-home" class="tab-content tab-fade-in space-y-8">
+      <!-- 통합 히어로 배너 -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-6 sm:p-10 lg:p-12 shadow-xl border border-slate-800">
+        <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-blue-500/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold">
+              <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span>인생역전 입시진로컨설팅 × 특색대학·이색학과 통합 포털</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-black leading-tight tracking-tight">
+              성적의 한계를 넘어 인생의 경로를 바꾸는 <span class="text-amber-400">맞춤형 진로·진학 전략</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              획일화된 인서울 서열 경쟁에서 벗어나 대기업 채용 약정·독보적 전문성을 갖춘 <strong>전국 특성화 대학(한국승강기대·한국영상대·청강대 등)</strong>을 발굴하고, <strong>수시(학생부·면접·실기)</strong>와 <strong>정시(가·나·다군·비수능)</strong>를 분리 설계하여 역전 합격을 완성합니다.
+            </p>
+
+            <!-- 빠른 대학/학과 검색창 -->
+            <div class="pt-1">
+              <form onsubmit="handleHeroSearch(event)" class="flex flex-col sm:flex-row gap-2 max-w-xl">
+                <div class="relative flex-1">
+                  <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                  <input
+                    type="text"
+                    id="heroQuickSearchInput"
+                    placeholder="관심 학과·대학 검색 (예: 승강기, 웹툰, 게임, 특수동물, 음향)"
+                    class="w-full pl-10 pr-4 py-3 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400"
+                  />
+                </div>
+                <button type="submit" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition-all flex items-center justify-center gap-1.5 shrink-0 shadow-md">
+                  <span>학과 바로찾기</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </form>
+            </div>
+
+            <!-- 주요 CTA 버튼 2종 -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="openConsultModal()" class="px-5 py-3 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-extrabold text-sm flex items-center gap-2 shadow-md transition-all">
+                <i data-lucide="calendar-plus" class="w-4 h-4 text-amber-600"></i>
+                <span>1:1 인생역전 컨설팅 예약하기</span>
+              </button>
+              <a href="https://open.kakao.com/o/sCPL5H0i" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-[#FEE500] hover:bg-[#FDD835] text-[#3C1E1E] font-extrabold text-sm flex items-center gap-2 shadow-md transition-all">
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.85 5.31 4.65 6.72-.15.56-.97 3.61-1 3.79 0 .06.02.12.07.16.05.04.11.05.17.03.23-.04 4.19-2.77 4.86-3.23.41.06.83.09 1.25.09 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+            <!-- 주요 CTA 버튼 -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="https://open.kakao.com/o/sCPL5H0i" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-[#FEE500] hover:bg-[#FDD835] text-[#3C1E1E] font-extrabold text-sm flex items-center gap-2 shadow-md transition-all">
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.85 5.31 4.65 6.72-.15.56-.97 3.61-1 3.79 0 .06.02.12.07.16.05.04.11.05.17.03.23-.04 4.19-2.77 4.86-3.23.41.06.83.09 1.25.09 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+                </svg>
+                <span>카카오톡 오픈채팅 실시간 상담</span>
+              </a>
+              <button onclick="switchMainTab('consulting')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm flex items-center gap-2 transition-all">
+                <i data-lucide="wand-2" class="w-4 h-4 text-amber-300"></i>
+                <span>30초 합격 전략 진단기 실행</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 우측 핵심 성과 지표 & 퀵 액세스 카드 -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-center">
+                <div class="text-xs font-bold text-emerald-300">특성화대 평균 취업률</div>
+                <div class="text-xl sm:text-2xl font-black text-white mt-1">88.5<span class="text-sm font-bold">%</span></div>
+                <div class="text-[11px] text-slate-300 mt-0.5">대기업·전문직 연계</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-center">
+                <div class="text-xs font-bold text-indigo-300">맞춤 입시 DB</div>
+                <div class="text-xl sm:text-2xl font-black text-white mt-1">8<span class="text-sm font-bold">개교+</span></div>
+                <div class="text-[11px] text-slate-300 mt-0.5">수시·정시 완전분리</div>
+              </div>
+            </div>
+
+            <!-- 3대 핵심 메뉴 바로가기 카드 -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-2.5">
+              <div class="text-xs font-extrabold text-slate-300 uppercase tracking-wider px-1">빠른 입시 전략 탐색</div>
+              <button onclick="switchMainTab('explore')" class="w-full p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 flex items-center justify-between text-left transition-all group">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-extrabold text-white">특색대학·이색학과 디렉토리</div>
+                    <div class="text-xs text-slate-300">승강기대·영상대·청강대·동아방송대 등 8개 핵심 대학</div>
+                  </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform"></i>
+              </button>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="switchMainTab('susi')" class="p-3.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/25 text-left transition-all">
+                  <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500 text-slate-950 mb-1">수시 전용</span>
+                  <div class="text-sm font-extrabold text-white">수시 1·2차 가이드</div>
+                  <div class="text-[11px] text-emerald-200 mt-0.5">면접·포트폴리오·6회 예외</div>
+                </button>
+                <button onclick="switchMainTab('jeongsi')" class="p-3.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/25 text-left transition-all">
+                  <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded bg-indigo-500 text-white mb-1">정시 전용</span>
+                  <div class="text-sm font-extrabold text-white">정시 가·나·다군 전략</div>
+                  <div class="text-[11px] text-indigo-200 mt-0.5">비수능 정시·이월인원 공략</div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 인생역전 컨설팅 핵심 솔루션 3단계 미리보기 -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold text-amber-600 uppercase tracking-wider">Life-Turnaround Consulting System</span>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">왜 '인생역전 입시진로컨설팅 × 특색대학 포털'인가?</h3>
+          </div>
+          <button onclick="switchMainTab('consulting')" class="text-sm font-bold text-blue-800 hover:text-blue-600 flex items-center gap-1">
+            <span>컨설팅 프로그램 전체보기</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-amber-400 transition-all space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">수시 역전 트랙</span>
+              <span class="text-xs font-bold text-slate-400">STEP 01</span>
+            </div>
+            <h4 class="text-lg font-extrabold text-slate-900">내신 4~7등급 면접·실기 돌파</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              내신 반영 비중을 최소화하고 <strong>면접 40~100% 또는 포트폴리오·실기</strong>로 선발하는 특성화 대학의 숨은 전형을 발굴해 합격 확률을 극대화합니다.
+            </p>
+            <div class="pt-2">
+              <button onclick="openConsultModal('학종·면접·포트폴리오 수시 역전 패키지')" class="text-xs font-extrabold text-emerald-700 hover:underline flex items-center gap-1">
+                <span>수시 역전 상담 신청하기</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-indigo-400 transition-all space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-extrabold">정시 돌파 트랙</span>
+              <span class="text-xs font-bold text-slate-400">STEP 02</span>
+            </div>
+            <h4 class="text-lg font-extrabold text-slate-900">비수능 정시 & 이월인원 정밀 타격</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              수능 미응시자도 지원 가능한 <strong>비수능 학생부·면접 정시</strong>와 수능 우수 2~3개 영역 선택 반영 대학, 군외 대학 복수지원 카드를 완벽 조합합니다.
+            </p>
+            <div class="pt-2">
+              <button onclick="openConsultModal('정시·이월인원·비수능 정시 돌파 패키지')" class="text-xs font-extrabold text-indigo-700 hover:underline flex items-center gap-1">
+                <span>정시 돌파 상담 신청하기</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-amber-400 transition-all space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold">진로·취업 직결</span>
+              <span class="text-xs font-bold text-slate-400">STEP 03</span>
+            </div>
+            <h4 class="text-lg font-extrabold text-slate-900">졸업 후 채용 약정·전문직 매칭</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              단순 간판이 아닌 <strong>대기업 산학약정·국가자격증·현장 스튜디오</strong>를 보유한 이색 학과 매칭으로 입학과 동시에 취업 경쟁력을 확보합니다.
+            </p>
+            <div class="pt-2">
+              <button onclick="openConsultModal('진로재설계 · 특색학과 올인원 컨설팅')" class="text-xs font-extrabold text-amber-700 hover:underline flex items-center gap-1">
+                <span>진로재설계 컨설팅 신청</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 대표 특색대학 하이라이트 미리보기 (4개교) -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold text-blue-800">FEATURED SPECIALIZED UNIVERSITIES</span>
+            <h3 class="text-xl font-black text-slate-900">주목해야 할 핵심 특색대학 & 이색학과</h3>
+          </div>
+          <button onclick="switchMainTab('explore')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 self-start sm:self-auto">
+            <span>전체 8개 대학 탐색하기</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="homeFeaturedGrid">
+          <!-- JS로 상위 4개 대학 카드 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- [TAB 2] 특색대학 · 이색학과 탐색 (Specialized Universities & Majors) -->
+    <!-- ===================================================================== -->
+    <section id="tab-explore" class="tab-content hidden tab-fade-in space-y-6">
+      <!-- 상단 타이틀 & 컨설팅 연계 배너 -->
+      <div class="bg-gradient-to-r from-slate-900 to-blue-950 text-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded bg-amber-500 text-slate-950 text-xs font-extrabold mb-1.5">SPECIALIZED MAJORS DIRECTORY</span>
+          <h2 class="text-xl sm:text-2xl font-black">전국 특색대학 · 이색학과 입시 요강 탐색</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">각 대학의 <span class="text-emerald-300 font-bold">수시 모집</span>과 <span class="text-indigo-300 font-bold">정시 모집</span>을 분리해 확인하고, 원하는 학과로 즉시 1:1 컨설팅을 신청할 수 있습니다.</p>
+        </div>
+        <button onclick="openConsultModal()" class="shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow">
+          <i data-lucide="user-plus" class="w-4 h-4"></i>
+          <span>전문가에게 학과 추천받기</span>
+        </button>
+      </div>
+
+      <!-- 카테고리 필터 & 검색 바 -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <!-- 7대 분야 필터 버튼 -->
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" id="categoryFilterGroup">
+            <button data-cat="전체" class="cat-btn active px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-sm transition-all">
+              전체 (8개교)
+            </button>
+            <button data-cat="엔지니어링·기술" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              엔지니어링·기술
+            </button>
+            <button data-cat="방송·미디어·웹툰" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              방송·미디어·웹툰
+            </button>
+            <button data-cat="생명·특수동물" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              생명·특수동물
+            </button>
+            <button data-cat="전통문화·특수목적" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              전통문화·특수목적
+            </button>
+            <button data-cat="스포츠·레저" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              스포츠·레저
+            </button>
+            <button data-cat="농수산·미래산업" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              농수산·미래산업
+            </button>
+          </div>
+
+          <!-- 실시간 검색창 -->
+          <div class="relative w-full lg:w-80">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              type="text"
+              id="univSearchInput"
+              placeholder="대학명, 학과명, 키워드 (예: 게임, 음향, 승강기)"
+              class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-blue-800"
+            />
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+              <i data-lucide="x-circle" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
+          <div>
+            총 <span id="resultCount" class="font-extrabold text-blue-900 text-sm">8</span>개의 특성화 대학교가 표시됩니다.
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1 font-semibold text-emerald-700"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>수시 요강 분리</span>
+            <span class="inline-flex items-center gap-1 font-semibold text-indigo-700"><span class="w-2 h-2 rounded-full bg-indigo-500"></span>정시 요강 분리</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 대학 카드 그리드 -->
+      <div id="univCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- JS로 동적 렌더링 -->
+      </div>
+
+      <!-- 검색 결과 없음 상태 -->
+      <div id="emptySearchState" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
+        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-800">일치하는 대학이나 학과가 없습니다</h3>
+        <p class="text-sm text-slate-500">다른 키워드로 검색하거나 분야 필터를 '전체'로 변경해 보세요.</p>
+        <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800">
+          필터 초기화
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- [TAB 3] 수시 모집 가이드 (Susi - Early Admission) -->
+    <!-- ===================================================================== -->
+    <section id="tab-susi" class="tab-content hidden tab-fade-in space-y-8">
+      <!-- 섹션 헤더 -->
+      <div class="bg-emerald-50/90 border border-emerald-200 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-extrabold mb-2">SUSI · 수시 모집 전용 가이드</span>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900">수시 모집 전략 (1차·2차 / 학생부·면접·실기·포트폴리오)</h2>
+          <p class="text-sm text-slate-700 mt-1">특성화 대학은 전체 모집인원의 80~90% 이상을 수시에서 선발하며, 면접과 실기 비중이 높아 내신 4~7등급 수험생의 인생역전 핵심 통로입니다.</p>
+        </div>
+        <button onclick="openConsultModal('학종·면접·포트폴리오 수시 역전 패키지')" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-extrabold flex items-center gap-1.5 shadow-sm">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          <span>수시 역전 1:1 전략 상담</span>
+        </button>
+      </div>
+
+      <!-- 4년제 대학 vs 전문대학 수시 핵심 비교 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="landmark" class="w-5 h-5 text-amber-400"></i>
+              <h3 class="font-extrabold text-base sm:text-lg">4년제 일반대학 및 특수목적대</h3>
+            </div>
+            <span class="text-xs bg-white/15 px-2.5 py-1 rounded-full font-bold">수시 단일 모집 (9월)</span>
+          </div>
+          <div class="p-6 space-y-3.5 text-sm">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+              <div>
+                <strong class="text-slate-900">최대 6회 지원 제한:</strong> 일반 4년제 대학(국립공주대 등)은 수시 총 6회까지만 지원 가능합니다.
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="sparkles" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
+              <div>
+                <strong class="text-amber-800">특수목적대(군외 대학) 6회 제한 예외:</strong> <span class="underline decoration-amber-400 font-bold">한국전통문화대학교, 한국농수산대학교</span>는 수시 6회 지원 횟수에 포함되지 않아 '7번째·8번째 추가 카드'로 활용 가능합니다.
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-500 shrink-0 mt-0.5"></i>
+              <div>
+                <strong class="text-slate-900">수시 합격 시 정시 지원 절대 금지:</strong> 최초·충원 합격 시 등록 여부와 무관하게 정시 및 자율모집 지원이 불가합니다.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-emerald-700 text-white px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="graduation-cap" class="w-5 h-5 text-amber-300"></i>
+              <h3 class="font-extrabold text-base sm:text-lg">전문대학 (2·3·4년제 전공심화)</h3>
+            </div>
+            <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full font-bold">수시 1차(9월)·2차(11월)</span>
+          </div>
+          <div class="p-6 space-y-3.5 text-sm">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+              <div>
+                <strong class="text-slate-900">수시 1차 · 2차 분할 모집:</strong> 9월(수시 1차)과 11월(수시 2차)로 나누어 선발합니다. (한국승강기대, 한국영상대, 청강대, 동아방송대 등)
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="infinity" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
+              <div>
+                <strong class="text-blue-900">지원 횟수 무제한:</strong> 수시 6회 제한을 받지 않으므로 여러 전문대 및 동일 대학 내 복수지원(대학별 허용 범위 내)이 자유롭습니다.
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-500 shrink-0 mt-0.5"></i>
+              <div>
+                <strong class="text-slate-900">수시 1차 합격 시 2차·정시 불가:</strong> 수시 1차에 최초 또는 충원 합격하면 수시 2차 및 정시에 지원할 수 없습니다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 수시 전형 유형별 세부 항목 (4대 트랙) -->
+      <div class="space-y-4">
+        <h3 class="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2">
+          <i data-lucide="folder-check" class="w-5 h-5 text-emerald-600"></i>
+          <span>수시 전형 유형별 세부 평가 항목</span>
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold flex items-center justify-center text-xs">01</span>
+              <h4 class="font-extrabold text-slate-900">학생부교과 전형 (우수 학기 선택 반영)</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              전문대는 대부분 1학년 1학기~3학년 1학기 중 <strong>최우수 2개 학기</strong> 성적만 반영합니다. 전 학년 평균 내신이 낮더라도 특정 학기 성적이 좋다면 내신 등급이 1~2등급 이상 상승하는 효과를 얻습니다.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 font-extrabold flex items-center justify-center text-xs">02</span>
+              <h4 class="font-extrabold text-slate-900">면접 위주 전형 (내신 4~7등급 역전 핵심)</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              학생부 40%+면접 60% 또는 <strong>면접 100%(비교과·입학사정관 전형)</strong>로 선발합니다. 한국승강기대·한국영상대 등은 전공 지원 동기와 현장 직무 이해도를 중점 평가합니다.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-800 font-extrabold flex items-center justify-center text-xs">03</span>
+              <h4 class="font-extrabold text-slate-900">실기·포트폴리오 전형</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              청강대(게임·애니·웹툰 포트폴리오 면접 및 실기), 한국영상대(상황표현·칸만화·자유연기), 동아방송예술대(음향·방송기술 실기) 등 실무 창작 역량으로 승부합니다.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-800 font-extrabold flex items-center justify-center text-xs">04</span>
+              <h4 class="font-extrabold text-slate-900">특별 전형 (특성화고·영농·만학도)</h4>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              특성화고 졸업(예정)자 특별전형, 한국농수산대 영농·영어인재 전형, 농어촌학생, 성인학습자(만학도) 전형 등 지원 자격을 충족하면 일반전형보다 경쟁률이 유리합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 특색대학별 수시 전형 요약표 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">주요 특색대학별 수시 전형 핵심 요약표</h3>
+          <span class="text-xs font-bold text-emerald-700">클릭 시 상세 요강 확인</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[720px] text-sm">
+            <thead>
+              <tr class="bg-emerald-50/70 border-b border-slate-200 text-xs font-extrabold text-slate-700">
+                <th class="py-3.5 px-4">대학명</th>
+                <th class="py-3.5 px-4">수시 모집 시기</th>
+                <th class="py-3.5 px-4">핵심 전형 및 반영 비율</th>
+                <th class="py-3.5 px-4">내신·실기 핵심 포인트</th>
+                <th class="py-3.5 px-4 text-center">요강</th>
+              </tr>
+            </thead>
+            <tbody id="susiSummaryTableBody" class="divide-y divide-slate-200">
+              <!-- JS로 자동 생성 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- [TAB 4] 정시 모집 가이드 (Jeongsi - Regular Admission) -->
+    <!-- ===================================================================== -->
+    <section id="tab-jeongsi" class="tab-content hidden tab-fade-in space-y-8">
+      <!-- 섹션 헤더 -->
+      <div class="bg-indigo-50/90 border border-indigo-200 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-600 text-white text-xs font-extrabold mb-2">JEONGSI · 정시 모집 전용 가이드</span>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900">정시 모집 전략 (가·나·다군 / 수능·비수능 면접·이월인원·자율모집)</h2>
+          <p class="text-sm text-slate-700 mt-1">수능 성적 우수 2~3개 영역 조합은 물론, 수능 미응시자도 지원 가능한 <strong>비수능 학생부·면접 정시</strong>와 수시 이월 인원 증원 학과를 정밀 공략합니다.</p>
+        </div>
+        <button onclick="openConsultModal('정시·이월인원·비수능 정시 돌파 패키지')" class="shrink-0 px-4 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-extrabold flex items-center gap-1.5 shadow-sm">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          <span>정시 돌파 1:1 전략 상담</span>
+        </button>
+      </div>
+
+      <!-- 4년제 군별 지원 vs 전문대 정시 특징 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="grid" class="w-5 h-5 text-indigo-400"></i>
+              <h3 class="font-extrabold text-base sm:text-lg">4년제 대학 정시 (가·나·다군)</h3>
+            </div>
+            <span class="text-xs bg-white/15 px-2.5 py-1 rounded-full font-bold">군별 1회 · 최대 3회</span>
+          </div>
+          <div class="p-6 space-y-3.5 text-sm">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5"></i>
+              <div>
+                <strong class="text-slate-900">가군 · 나군 · 다군 각 1회 지원:</strong> 모집군별로 1개 대학씩 최대 3회 지원합니다. (예: 국립공주대 특수동물학과 <strong>나군</strong> 모집)
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="sparkles" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
+              <div>
+                <strong class="text-amber-800">군외 대학 복수 지원:</strong> <span class="underline decoration-amber-400 font-bold">한국전통문화대학교</span>는 가·나·다군 3회 제한과 무관하게 추가 지원이 가능합니다.
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="bar-chart-3" class="w-5 h-5 text-slate-600 shrink-0 mt-0.5"></i>
+              <div>
+                <strong class="text-slate-900">탐구 1과목 반영 및 영어 등급 격차 확인:</strong> 대학별 환산점수 유불리에 따라 동일 백분위라도 합격선이 달라집니다.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-indigo-700 text-white px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="layers" class="w-5 h-5 text-amber-300"></i>
+              <h3 class="font-extrabold text-base sm:text-lg">전문대학 정시 (군 구분 없음)</h3>
+            </div>
+            <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full font-bold">복수지원 무제한 · 비수능 가능</span>
+          </div>
+          <div class="p-6 space-y-3.5 text-sm">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5"></i>
+              <div>
+                <strong class="text-slate-900">군 구분 없는 자유 복수 지원:</strong> 4년제 가·나·다군 3회와 별개로 전문대학 정시는 횟수 제한 없이 지원할 수 있습니다.
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="user-check" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+              <div>
+                <strong class="text-emerald-800">수능 미응시자 지원 가능 (비수능 정시):</strong> <span class="font-bold">한국승강기대·한국골프대</span> 등은 정시에서도 수능 없이 <strong>학생부·면접</strong>으로 선발합니다.
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="refresh-cw" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+              <div>
+                <strong class="text-slate-900">수시 이월 인원 & 2월 자율모집:</strong> 수시 미등록 이월 인원이 반영된 최종 모집인원 확인과 정시 이후 2월 말 자율(추가) 모집까지 끝까지 노릴 수 있습니다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 특색대학별 정시 전형 요약표 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">주요 특색대학별 정시 전형 핵심 요약표</h3>
+          <span class="text-xs font-bold text-indigo-700">클릭 시 상세 요강 확인</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[720px] text-sm">
+            <thead>
+              <tr class="bg-indigo-50/70 border-b border-slate-200 text-xs font-extrabold text-slate-700">
+                <th class="py-3.5 px-4">대학명</th>
+                <th class="py-3.5 px-4">정시 모집군</th>
+                <th class="py-3.5 px-4">정시 선발 방식 및 비율</th>
+                <th class="py-3.5 px-4">수능 반영·비수능 여부</th>
+                <th class="py-3.5 px-4 text-center">요강</th>
+              </tr>
+            </thead>
+            <tbody id="jeongsiSummaryTableBody" class="divide-y divide-slate-200">
+              <!-- JS로 자동 생성 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- [TAB 5] 인생역전 1:1 컨설팅 · 합격 진단 (Consulting Programs & Diagnosis) -->
+    <!-- ===================================================================== -->
+    <section id="tab-consulting" class="tab-content hidden tab-fade-in space-y-10">
+      <!-- 1. 인생역전 3대 프리미엄 컨설팅 프로그램 카드 -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold text-amber-600 uppercase tracking-wider">1:1 Specialized Consulting Programs</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-0.5">인생역전 1:1 입시·진로 컨설팅 프로그램</h2>
+            <p class="text-sm text-slate-600 mt-1">수험생의 현재 내신·수능·실기 역량을 정밀 분석하여 최적의 특성화 대학과 수시·정시 합격 시나리오를 설계합니다.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- 프로그램 A -->
+          <div class="bg-white rounded-3xl border-2 border-emerald-500/30 p-6 sm:p-7 shadow-sm flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">PACKAGE A · 수시 집중</span>
+                <span class="text-xs font-bold text-slate-400">내신 4~7등급 추천</span>
+              </div>
+              <h3 class="text-xl font-black text-slate-900">학종·면접·포트폴리오 수시 역전 패키지</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                불리한 내신 등급을 뒤집는 특성화 대학 수시 1·2차 집중 공략 프로그램입니다. 우수 학기 환산부터 실전 구술 면접·포트폴리오 스토리텔링까지 완성합니다.
+              </p>
+              <ul class="space-y-2 text-sm text-slate-700 pt-2 border-t border-slate-100">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-1"></i>
+                  <span>우수 2개 학기 반영 유리 대학 정밀 매칭 (수시 1·2차)</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-1"></i>
+                  <span>면접 40~100% 전형 예상 질문지 및 1:1 모의면접 코칭</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-1"></i>
+                  <span>웹툰·게임·영상·음향 포트폴리오 및 학업계획서 첨삭</span>
+                </li>
+              </ul>
+            </div>
+            <button onclick="selectProgramForForm('학종·면접·포트폴리오 수시 역전 패키지')" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm transition-colors flex items-center justify-center gap-1.5">
+              <span>이 패키지로 상담 신청하기</span>
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- 프로그램 B -->
+          <div class="bg-white rounded-3xl border-2 border-indigo-500/30 p-6 sm:p-7 shadow-sm flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold">PACKAGE B · 정시 집중</span>
+                <span class="text-xs font-bold text-slate-400">수능 2~3과목·비수능 추천</span>
+              </div>
+              <h3 class="text-xl font-black text-slate-900">정시·이월인원·비수능 정시 돌파 패키지</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                4년제 가·나·다군 안정·소신 카드와 전문대·군외 대학 복수지원, 그리고 수능 미응시자를 위한 비수능 정시 전형을 결합해 최후의 역전 승부를 설계합니다.
+              </p>
+              <ul class="space-y-2 text-sm text-slate-700 pt-2 border-t border-slate-100">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-indigo-600 shrink-0 mt-1"></i>
+                  <span>수능 우수 2~3개 영역 백분위 조합 대학 시뮬레이션</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-indigo-600 shrink-0 mt-1"></i>
+                  <span>비수능 정시(학생부·면접) 및 군외 대학 추가 지원 설계</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-indigo-600 shrink-0 mt-1"></i>
+                  <span>수시 이월 인원 실시간 추적 및 2월 자율모집 밀착 케어</span>
+                </li>
+              </ul>
+            </div>
+            <button onclick="selectProgramForForm('정시·이월인원·비수능 정시 돌파 패키지')" class="w-full py-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold text-sm transition-colors flex items-center justify-center gap-1.5">
+              <span>이 패키지로 상담 신청하기</span>
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- 프로그램 C (추천 뱃지) -->
+          <div class="bg-slate-900 text-white rounded-3xl border-2 border-amber-500 p-6 sm:p-7 shadow-xl flex flex-col justify-between space-y-6 relative">
+            <span class="absolute -top-3.5 right-6 px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-black shadow">BEST 통합 솔루션</span>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-extrabold">PACKAGE C · 진로+입시 올인원</span>
+              </div>
+              <h3 class="text-xl font-black text-white">진로재설계 · 특색학과 올인원 컨설팅</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                "무슨 과를 가야 할지 모르겠어요"라는 고민부터 시작합니다. 적성 진단으로 숨은 강점을 찾고 취업률 높은 이색 학과 매칭부터 수시·정시 원서 접수까지 전담합니다.
+              </p>
+              <ul class="space-y-2 text-sm text-slate-200 pt-2 border-t border-slate-800">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
+                  <span>심층 진로·직무 적성 분석 및 유망 특색학과 1:1 매칭</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
+                  <span>수시(1·2차) + 정시(가·나·다·군외) 연간 통합 로드맵</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
+                  <span>생기부 분석, 학업계획서 완성 및 실전 면접 최종 리허설</span>
+                </li>
+              </ul>
+            </div>
+            <button onclick="selectProgramForForm('진로재설계 · 특색학과 올인원 컨설팅')" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm transition-colors flex items-center justify-center gap-1.5 shadow">
+              <span>올인원 컨설팅 신청하기</span>
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 인터랙티브 '인생역전 합격 전략 진단기' -->
+      <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 rounded-3xl p-6 sm:p-8 lg:p-10 text-white shadow-xl border border-slate-800">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-black">AI STRATEGY DIAGNOSIS</span>
+          <span class="text-xs text-slate-300">현재 성적·강점·관심 분야 선택 → 맞춤 대학 & 컨설팅 연계</span>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black">인생역전 합격 전략 진단기</h3>
+        <p class="text-sm text-slate-300 mt-1 mb-6">3가지 항목을 선택하면 나에게 가장 유리한 수시·정시 돌파 전략과 추천 특성화 대학을 도출하고, 결과를 상담 신청서에 자동 첨부할 수 있습니다.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <!-- 질문 1: 현재 성적/상태 -->
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+            <label class="block text-xs font-extrabold text-amber-300 mb-2">1. 현재 내신 등급 / 수험 상태</label>
+            <select id="diagGradeTier" class="w-full bg-slate-950 text-white border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-400">
+              <option value="grade45">내신 4~5등급대 (중위권 도약·면접 역전 희망)</option>
+              <option value="grade69">내신 6~9등급대 (비교과·면접100%·실기 역전 희망)</option>
+              <option value="grade13">내신 1~3등급대 (국립대·특수목적대·장학금 목표)</option>
+              <option value="ged_n">검정고시 · N수생 · 성인학습자 (비교내신·비수능)</option>
+            </select>
+          </div>
+
+          <!-- 질문 2: 가장 자신 있는 무기 -->
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+            <label class="block text-xs font-extrabold text-amber-300 mb-2">2. 나의 가장 강력한 합격 무기</label>
+            <select id="diagWeapon" class="w-full bg-slate-950 text-white border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-400">
+              <option value="interview">면접·구술 (지원 동기·전공 열정 어필 강점)</option>
+              <option value="practical">실기·포트폴리오 (그림, 게임, 영상, 음향, 골프)</option>
+              <option value="suneung">수능 일부 영역 우수 (국·수·영·탐 중 2~3과목 강점)</option>
+              <option value="cert">자격증·실무경험·특성화고 전공 적합성</option>
+            </select>
+          </div>
+
+          <!-- 질문 3: 선호 진로 분야 -->
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+            <label class="block text-xs font-extrabold text-amber-300 mb-2">3. 희망 진로 및 특화 분야</label>
+            <select id="diagField" class="w-full bg-slate-950 text-white border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-400">
+              <option value="엔지니어링·기술">엔지니어링·기술 (승강기·AI·안전검사)</option>
+              <option value="방송·미디어·웹툰">방송·미디어·웹툰 (영상·VFX·웹툰·게임·음향)</option>
+              <option value="생명·특수동물">생명·특수동물 (특수동물사육·실험동물·매개치료)</option>
+              <option value="전통문화·특수목적">전통문화·특수목적 (국가유산·전통건축·공예)</option>
+              <option value="스포츠·레저">스포츠·레저 (골프경기지도·코스관리·재활)</option>
+              <option value="농수산·미래산업">농수산·미래산업 (스마트원예·식량작물·수산양식)</option>
+            </select>
+          </div>
+        </div>
+
+        <button onclick="runDiagnosis()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm transition-all flex items-center justify-center gap-2 shadow-lg">
+          <i data-lucide="wand-2" class="w-4 h-4"></i>
+          <span>나만의 인생역전 합격 전략 리포트 생성하기</span>
+        </button>
+
+        <!-- 진단 결과 출력 박스 -->
+        <div id="diagnosisResultBox" class="hidden mt-6 bg-white text-slate-900 rounded-2xl p-6 border-2 border-amber-400 tab-fade-in">
+          <!-- JS 동적 렌더링 -->
+        </div>
+      </div>
+
+      <!-- 3. 페이지 내 통합 1:1 컨설팅 예약 신청 폼 -->
+      <div id="inlineConsultFormSection" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 lg:p-10 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- 좌측 안내 -->
+          <div class="lg:col-span-4 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">1:1 CONSULTATION BOOKING</span>
+            <h3 class="text-2xl font-black text-slate-900 leading-snug">
+              인생역전 입시진로컨설팅<br/>1:1 맞춤 상담 예약
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              희망하는 대학·학과 또는 현재 고민을 남겨주시면 전담 입시 컨설턴트가 <strong>수시·정시 유불리 사전 분석표</strong>를 준비하여 연락드립니다.
+            </p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs text-slate-700">
+              <div class="flex items-center gap-2 font-bold text-slate-900">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                <span>상담 진행 프로세스 안내</span>
+              </div>
+              <p>1. 온라인 예약 접수 (관심 학과·진단 결과 자동 연동)</p>
+              <p>2. 전담 컨설턴트 배정 및 기초 성적·목표 학과 사전 리뷰</p>
+              <p>3. 대면 / 화상(Zoom) / 전화 중 선택 방식으로 심층 컨설팅 진행</p>
+            </div>
+            <!-- 카카오톡 오픈채팅 바로가기 카드 -->
+            <div class="p-4 rounded-2xl bg-[#FEE500]/25 border border-[#FEE500] space-y-2.5">
+              <div class="flex items-center gap-2 text-xs font-black text-[#3C1E1E]">
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.85 5.31 4.65 6.72-.15.56-.97 3.61-1 3.79 0 .06.02.12.07.16.05.04.11.05.17.03.23-.04 4.19-2.77 4.86-3.23.41.06.83.09 1.25.09 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+                </svg>
+                <span>빠른 문의는 카카오톡 오픈채팅으로!</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                상담 가능 일정 문의, 성적·전형 간단 질문은 공식 오픈채팅방에서 실시간으로 안내받으실 수 있습니다.
+              </p>
+              <a href="https://open.kakao.com/o/sCPL5H0i" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-[#FEE500] hover:bg-[#FDD835] text-[#3C1E1E] text-xs font-black flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.85 5.31 4.65 6.72-.15.56-.97 3.61-1 3.79 0 .06.02.12.07.16.05.04.11.05.17.03.23-.04 4.19-2.77 4.86-3.23.41.06.83.09 1.25.09 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+                </svg>
+                <span>카카오톡 오픈채팅방 입장하기</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- 우측 신청 폼 -->
+          <div class="lg:col-span-8">
+            <form id="inlineBookingForm" onsubmit="submitConsultForm(event, 'inline')" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 mb-1.5">신청자 구분 *</label>
+                  <select name="role" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <option value="학생 본인">학생 본인</option>
+                    <option value="학부모">학부모</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 mb-1.5">성함 *</label>
+                  <input type="text" name="name" required placeholder="예: 김역전" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 mb-1.5">연락처 *</label>
+                  <input type="tel" name="phone" required placeholder="010-0000-0000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 mb-1.5">현재 학년 / 상태 *</label>
+                  <select name="gradeStatus" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <option value="고3 수험생">고3 수험생</option>
+                    <option value="N수생 / 반수생">N수생 / 반수생</option>
+                    <option value="고1 · 고2 예비수험생">고1 · 고2 예비수험생</option>
+                    <option value="특성화고 재학·졸업생">특성화고 재학·졸업생</option>
+                    <option value="검정고시 / 성인학습자">검정고시 / 성인학습자</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 mb-1.5">희망 전형 트랙 *</label>
+                  <select name="admissionTrack" id="inlineAdmissionTrack" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <option value="수시 + 정시 통합 설계">수시 + 정시 통합 설계</option>
+                    <option value="수시 모집 집중 (1차·2차)">수시 모집 집중 (1차·2차)</option>
+                    <option value="정시 모집 집중 (가·나·다군·비수능)">정시 모집 집중 (가·나·다군·비수능)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 mb-1.5">희망 상담 방식 *</label>
+                  <select name="method" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <option value="대면 방문 컨설팅">대면 방문 컨설팅</option>
+                    <option value="화상 Zoom 라이브 컨설팅">화상 Zoom 라이브 컨설팅</option>
+                    <option value="전화 심층 상담">전화 심층 상담</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1.5">관심 대학 · 학과 / 선택 패키지</label>
+                <input
+                  type="text"
+                  name="targetUniv"
+                  id="inlineTargetUnivInput"
+                  placeholder="예: 한국승강기대학교 AI승강기학부, 한국영상대학교 만화웹툰전공 등"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-amber-50/30"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1.5">현재 성적 및 입시·진로 고민 내용</label>
+                <textarea
+                  name="notes"
+                  id="inlineNotesInput"
+                  rows="3"
+                  placeholder="예: 현재 내신 5등급대인데 면접이나 포트폴리오로 합격 가능한 특성화 대학 수시·정시 전략을 알고 싶습니다."
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                <span class="text-xs text-slate-500">※ 접수 즉시 담당 컨설턴트 배정 확인증이 발급됩니다.</span>
+                <button type="submit" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-sm shadow-md flex items-center justify-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4 text-amber-400"></i>
+                  <span>1:1 무료 진단·컨설팅 예약 확정</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- 인라인 접수 완료 확인증 -->
+            <div id="inlineBookingReceipt" class="hidden tab-fade-in bg-slate-50 border-2 border-emerald-500 rounded-2xl p-6 space-y-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 우측 하단 플로팅 카카오톡 오픈채팅 상담 버튼 -->
+  <a
+    id="floatingKakaoBtn"
+    href="https://open.kakao.com/o/sCPL5H0i"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="카카오톡 오픈채팅 실시간 입시 상담"
+    class="fixed right-4 sm:right-6 bottom-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#FEE500] hover:bg-[#FDD835] text-[#3C1E1E] font-black text-xs sm:text-sm shadow-2xl border border-[#3C1E1E]/15 hover:scale-105 active:scale-95 transition-all duration-300"
+  >
+    <span class="w-7 h-7 rounded-full bg-[#3C1E1E] text-[#FEE500] flex items-center justify-center shrink-0">
+      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.85 5.31 4.65 6.72-.15.56-.97 3.61-1 3.79 0 .06.02.12.07.16.05.04.11.05.17.03.23-.04 4.19-2.77 4.86-3.23.41.06.83.09 1.25.09 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+      </svg>
+    </span>
+    <span class="pr-0.5">카톡 오픈채팅 상담</span>
+  </a>
+
+  <!-- 하단 플로팅 비교함 바 (최대 3개 대학 나란히 비교) -->
+  <div id="floatingCompareBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[95%] max-w-4xl bg-slate-900/95 backdrop-blur-md text-white rounded-2xl shadow-2xl border border-slate-700 px-4 py-3 transition-all duration-300 translate-y-32 opacity-0 pointer-events-none">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3 overflow-x-auto">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="w-7 h-7 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center text-xs font-black" id="compareCountText">0</span>
+          <span class="text-xs sm:text-sm font-extrabold">대학 비교함 <span class="text-slate-400 font-normal">(최대 3개)</span></span>
+        </div>
+        <div id="compareChipsContainer" class="flex items-center gap-2">
+          <!-- 선택된 대학 칩 렌더링 -->
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 justify-end">
+        <button onclick="clearCompare()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">
+          초기화
+        </button>
+        <button onclick="openCompareModal()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-black flex items-center gap-1.5 shadow">
+          <i data-lucide="columns-3" class="w-4 h-4"></i>
+          <span>수시·정시 나란히 비교</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- [MODAL 1] 대학 상세 요강 모달 (학과·진로 / 수시 모집 / 정시 모집 3탭 분리) -->
+  <!-- ===================================================================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-3xl max-h-[90vh] rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden tab-fade-in">
+      <!-- 모달 헤더 -->
+      <div class="bg-slate-900 text-white px-6 py-5 flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5" id="modalBadges"></div>
+          <h3 id="modalUnivName" class="text-xl sm:text-2xl font-black">대학명</h3>
+          <p id="modalDepts" class="text-xs sm:text-sm text-amber-300 font-semibold mt-1">대표 학과 목록</p>
+        </div>
+        <button onclick="closeDetailModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- 모달 내부 3개 분리 탭 -->
+      <div class="bg-slate-100 px-4 sm:px-6 pt-3 border-b border-slate-200 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+        <button id="mTab-info" onclick="switchModalTab('info')" class="modal-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold bg-white text-slate-900 border-t border-x border-slate-200 flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="book-open" class="w-4 h-4 text-slate-700"></i>
+          <span>1. 학과 및 진로·취업 특징</span>
+        </button>
+        <button id="mTab-susi" onclick="switchModalTab('susi')" class="modal-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-emerald-700 flex items-center gap-1.5 whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>2. 수시 모집 세부 항목</span>
+        </button>
+        <button id="mTab-jeongsi" onclick="switchModalTab('jeongsi')" class="modal-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-indigo-700 flex items-center gap-1.5 whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+          <span>3. 정시 모집 세부 항목</span>
+        </button>
+      </div>
+
+      <!-- 모달 본문 콘텐츠 -->
+      <div id="modalBodyContent" class="p-6 overflow-y-auto flex-1 text-sm"></div>
+
+      <!-- 모달 푸터: 1:1 컨설팅 바로 신청하기 CTA & 카톡 오픈채팅 -->
+      <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <button id="modalCompareToggleBtn" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>비교함 담기</span>
+        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="https://open.kakao.com/o/sCPL5H0i" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#FEE500] hover:bg-[#FDD835] text-[#3C1E1E] text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 shadow-sm transition-colors">
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.85 5.31 4.65 6.72-.15.56-.97 3.61-1 3.79 0 .06.02.12.07.16.05.04.11.05.17.03.23-.04 4.19-2.77 4.86-3.23.41.06.83.09 1.25.09 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+            </svg>
+            <span>카톡 오픈채팅 문의</span>
+          </a>
+          <button id="modalBookConsultBtn" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 shadow-sm">
+            <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+            <span>이 학과로 1:1 컨설팅 신청</span>
+          </button>
+          <button onclick="closeDetailModal()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold">
+            닫기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- [MODAL 2] 최대 3개 대학 나란히 비교 모달 -->
+  <!-- ===================================================================== -->
+  <div id="compareModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-5xl max-h-[90vh] rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden tab-fade-in">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="columns-3" class="w-5 h-5 text-amber-400"></i>
+          <h3 class="text-lg sm:text-xl font-black">선택 대학 스펙 · 수시 · 정시 나란히 비교</h3>
+        </div>
+        <button onclick="closeCompareModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="compareModalBody" class="p-6 overflow-auto flex-1"></div>
+      <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex items-center justify-between">
+        <button onclick="bookFromCompare()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-black flex items-center gap-1.5">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          <span>비교한 대학 조합으로 1:1 컨설팅 신청</span>
+        </button>
+        <button onclick="closeCompareModal()" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold">
+          확인 완료
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- [MODAL 3] 글로벌 1:1 컨설팅 빠른 예약 모달 -->
+  <!-- ===================================================================== -->
+  <div id="consultModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-2xl max-h-[92vh] rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden tab-fade-in">
+      <div class="bg-gradient-to-r from-slate-900 to-blue-950 text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold text-amber-400 uppercase tracking-wider">Life-Turnaround 1:1 Consulting</span>
+          <h3 class="text-lg sm:text-xl font-black mt-0.5">1:1 입시·진로 컨설팅 빠른 예약</h3>
+        </div>
+        <button onclick="closeConsultModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1">
+        <form id="modalBookingForm" onsubmit="submitConsultForm(event, 'modal')" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">신청자 구분 *</label>
+              <select name="role" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                <option value="학생 본인">학생 본인</option>
+                <option value="학부모">학부모</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">성함 *</label>
+              <input type="text" name="name" required placeholder="성함 입력" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">연락처 *</label>
+              <input type="tel" name="phone" required placeholder="010-0000-0000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">학년 / 상태 *</label>
+              <select name="gradeStatus" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                <option value="고3 수험생">고3 수험생</option>
+                <option value="N수생 / 반수생">N수생 / 반수생</option>
+                <option value="고1 · 고2 예비수험생">고1 · 고2 예비수험생</option>
+                <option value="특성화고 재학·졸업생">특성화고 재학·졸업생</option>
+                <option value="검정고시 / 성인학습자">검정고시 / 성인학습자</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">희망 전형 *</label>
+              <select name="admissionTrack" id="modalAdmissionTrack" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                <option value="수시 + 정시 통합 설계">수시 + 정시 통합 설계</option>
+                <option value="수시 모집 집중 (1차·2차)">수시 모집 집중 (1차·2차)</option>
+                <option value="정시 모집 집중 (가·나·다군·비수능)">정시 모집 집중 (가·나·다군·비수능)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">상담 방식 *</label>
+              <select name="method" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                <option value="대면 방문 컨설팅">대면 방문 컨설팅</option>
+                <option value="화상 Zoom 라이브 컨설팅">화상 Zoom 라이브 컨설팅</option>
+                <option value="전화 심층 상담">전화 심층 상담</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">관심 대학 · 학과 / 선택 패키지</label>
+            <input
+              type="text"
+              name="targetUniv"
+              id="modalTargetUnivInput"
+              placeholder="대학 카드에서 클릭 시 자동으로 입력됩니다"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-amber-50/40 font-semibold text-slate-900"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">상담 요청 및 고민 내용</label>
+            <textarea
+              name="notes"
+              id="modalNotesInput"
+              rows="3"
+              placeholder="현재 내신/모의고사 등급대나 궁금한 전형을 자유롭게 적어주세요."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+            ></textarea>
+          </div>
+
+          <div class="pt-2 flex items-center justify-end gap-2">
+            <button type="button" onclick="closeConsultModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold">
+              취소
+            </button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-black shadow flex items-center gap-1.5">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              <span>컨설팅 예약 확정하기</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- 모달 내 접수 완료 영수증 -->
+        <div id="modalBookingReceipt" class="hidden tab-fade-in bg-slate-50 border-2 border-emerald-500 rounded-2xl p-6 space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 (alert 대체) -->
+  <div id="toastNotification" class="fixed top-24 right-4 z-50 bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2 transition-all duration-300 opacity-0 translate-x-8 pointer-events-none">
+    <i data-lucide="info" class="w-4 h-4 text-amber-400 shrink-0"></i>
+    <span id="toastMessage">알림 메시지</span>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="bg-white border-t border-slate-200 py-8 px-4 sm:px-6 lg:px-8 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>
+        <p class="font-extrabold text-slate-800 text-sm">인생역전 입시진로컨설팅 × 특색대학·이색학과 입시포털</p>
+        <p class="mt-0.5">수시(1차·2차) 및 정시(가·나·다군·군외·비수능) 분리형 진로·진학 통합 플랫폼</p>
+      </div>
+      <p class="text-slate-400">※ 대학별 세부 모집인원 및 전형 일정은 당해 연도 각 대학 입학처 최종 모집요강을 함께 확인하시기 바랍니다.</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JavaScript 데이터 및 통합 인터랙션 로직 -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. 8대 핵심 특성화 대학 & 이색 학과 데이터 (수시 / 정시 완전 분리 구조)
+    const universities = [
+      {
+        id: 'kmu-elevator',
+        name: '한국승강기대학교',
+        location: '경남 거창',
+        degreeType: '전문대 2·3·4년제 전공심화',
+        category: '엔지니어링·기술',
+        badgeColor: 'bg-blue-100 text-blue-900',
+        departments: ['AI승강기학부', '승강기검사학과', '승강기공학부'],
+        highlight: '세계 유일 승강기 특성화 정규 대학 · 대기업 채용 약정 · 최상위 취업률',
+        info: {
+          summary: '승강기 설계·제조·설치·유지보수·안전검사 전 과정을 실습 중심으로 교육하는 세계 유일의 승강기 특성화 정규 대학입니다. 졸업 후 학사학위 전공심화 과정을 통해 4년제 학사학위 취득이 가능합니다.',
+          infra: '초고속 승강기 테스트타워, 지능형 승강기 제어 실습실, 국가기술자격 실기시험장 인증 시설 완비',
+          career: '현대엘리베이터, 오티스(OTIS), 티케이엘리베이터, 미쓰비시, 한국승강기안전공단 등 채용 약정 및 산학협력 취업',
+          certifications: '승강기산업기사, 승강기기사(전공심화), 전기산업기사, 기계설계산업기사 등'
+        },
+        susi: {
+          periods: '수시 1차 (9월) · 수시 2차 (11월) 분할 모집 (지원 횟수 무제한)',
+          ratio: '일반전형: 학생부 60% + 면접 40% / 비교과(입학사정관) 전형: 면접 100%',
+          grades: '1학년 1학기 ~ 3학년 1학기 중 최우수 2개 학기 반영 (출결 가산점 포함)',
+          special: '특성화고 졸업(예정)자 전형, 기업맞춤형 채용약정 전형, 만학도·성인재직자 전형 운영',
+          tip: '내신 4~7등급대 학생도 면접 40~100% 전형을 통해 안전 의식과 취업 의지를 어필하면 역전 합격 가능성이 매우 높습니다.'
+        },
+        jeongsi: {
+          group: '군 구분 없음 (전문대학 정시 복수 지원 무제한)',
+          ratio: '정시 일반전형: 학생부 60% + 면접 40% (비수능 전형 운영) / 수능위주 전형 별도 확인',
+          suneungNote: '수능 미응시자도 학생부·면접 전형으로 정시 지원 가능! 수능 응시자는 우수 2개 영역 반영',
+          carryover: '수시 모집 미충원 이월 인원이 정시 모집인원에 합산되어 원서접수 직전 입학처 공지'
+        }
+      },
+      {
+        id: 'ku-media',
+        name: '한국영상대학교',
+        location: '세종특별자치시',
+        degreeType: '전문대 3·4년제 전공심화',
+        category: '방송·미디어·웹툰',
+        badgeColor: 'bg-purple-100 text-purple-900',
+        departments: ['영상연출학과', 'VFX콘텐츠전공', '만화웹툰전공', '웹소설전공', '미디어보이스학과'],
+        highlight: '현장형 방송·영상 제작 스튜디오 · 포트폴리오·실기 특화 K-콘텐츠 명문',
+        info: {
+          summary: '방송·영상·웹툰·웹소설·성우(보이스) 등 K-콘텐츠 산업 전 분야를 세분화하여 현장 프로덕션 시스템 그대로 교육하는 미디어 특성화 대학입니다.',
+          infra: '대형 버추얼 프로덕션 스튜디오, 돌비 애트모스 음향 스튜디오, 웹툰 신티크 전용 실습실, 4K 중계차',
+          career: '지상파·종편 방송국 PD/촬영감독, 넷플릭스·OTT VFX 스튜디오, 네이버·카카오 웹툰 작가 및 PD, 공채 성우',
+          certifications: '멀티미디어콘텐츠제작전문가, 방송통신산업기사, 컬러리스트산업기사 등'
+        },
+        susi: {
+          periods: '수시 1차 (9월) · 수시 2차 (11월) 분할 모집 (타 대학 포함 수시 6회 제한 미적용)',
+          ratio: '학과별 상이: 학생부 100% / 면접 위주(학생부 40%+면접 60%) / 실기 위주(실기 70~80%+학생부 20~30%)',
+          grades: '1~3학년 1학기 중 우수 2개 학기 전 과목 평균 등급 반영',
+          special: '만화웹툰·VFX·영상연출 등 포트폴리오 지참 면접 및 상황표현·칸만화·자유연기 실기 고사 실시',
+          tip: '실기 및 포트폴리오 비중이 압도적으로 높으므로 본인의 창작물(시놉시스, 웹툰 원고, 영상 포트폴리오) 준비가 핵심입니다.'
+        },
+        jeongsi: {
+          group: '군 구분 없음 (전문대학 정시 자율 복수지원)',
+          ratio: '수능위주 전형(수능 60~100%) / 실기위주 전형(실기 70%+수능 30%) / 일부 학과 학생부·면접',
+          suneungNote: '국·수·영·탐 중 상위 2개 영역 백분위 선택 반영, 한국사 가산점 부여',
+          carryover: '수시 1·2차 미등록 이월 인원 규모에 따라 정시 선발 인원이 크게 변동되므로 접수 직전 확인 필수'
+        }
+      },
+      {
+        id: 'ck-culture',
+        name: '청강문화산업대학교',
+        location: '경기 이천',
+        degreeType: '전문대 3·4년제 전공심화',
+        category: '방송·미디어·웹툰',
+        badgeColor: 'bg-fuchsia-100 text-fuchsia-900',
+        departments: ['게임콘텐츠스쿨', '융합콘텐츠스쿨', '만화콘텐츠스쿨', '애니메이션스쿨'],
+        highlight: '대한민국 게임·웹툰·애니메이션 사관학교 · 포트폴리오 면접 및 실기 전형 특화',
+        info: {
+          summary: '문화산업 분야에 특화된 스쿨제 대학으로, 실제 게임 개발 팀프로젝트(CKG), 웹툰 연재 데뷔 플랫폼 연계 등 현업 수준의 창작 포트폴리오를 완성하는 대학입니다.',
+          infra: '모션캡처 스튜디오, 게임 QA/사운드 랩, 웹툰·애니메이션 프로덕션 스튜디오, 청강창조센터',
+          career: '넥슨·넷마블·크래프톤·스마일게이트 등 대형 게임사 기획·그래픽·프로그래밍 직군, 주요 웹툰 플랫폼 연재 작가',
+          certifications: '게임기획전문가, 게임그래픽전문가, 게임프로그래밍전문가, 멀티미디어콘텐츠제작전문가'
+        },
+        susi: {
+          periods: '수시 1차 (9월) · 수시 2차 (11월) 분할 모집 (지원 횟수 제한 없음)',
+          ratio: '면접(포트폴리오) 전형: 학생부 40% + 면접 60% / 실기 전형: 학생부 20% + 실기 80% / 일반전형: 학생부 100%',
+          grades: '1학년 1학기 ~ 3학년 1학기 중 최우수 2개 학기 반영',
+          special: '게임기획·원화·프로그래밍 포트폴리오 지참 면접전형과 상황표현·칸만화·이미지보드 실기전형이 매우 인기 높음',
+          tip: '내신 등급보다 게임 기획서, 원화 포트폴리오, 스토리보드 완성도가 당락을 가르는 대표적 역전 대학입니다.'
+        },
+        jeongsi: {
+          group: '군 구분 없음 (전문대학 정시 자율 복수지원)',
+          ratio: '수능위주 전형(수능 100%) / 실기위주 전형(실기 80% + 수능 20%) / 면접전형(면접 60% + 수능 40%)',
+          suneungNote: '국·수·영·탐 중 상위 2개 영역 백분위 반영 (탐구 1과목 반영)',
+          carryover: '수시 미등록 이월 인원이 반영되며, 실기·면접 전형은 정시에서도 포트폴리오 역량이 핵심'
+        }
+      },
+      {
+        id: 'dima-broadcast',
+        name: '동아방송예술대학교',
+        location: '경기 안성',
+        degreeType: '전문대 3·4년제 전공심화',
+        category: '방송·미디어·웹툰',
+        badgeColor: 'bg-violet-100 text-violet-900',
+        departments: ['음향제작과', '방송기술계열', '방송보도제작과', '실용음악계열'],
+        highlight: '국내 최고 수준의 방송·음향·무대기술 엔지니어링 인프라 · 현장 즉시 투입형 실무 교육',
+        info: {
+          summary: '방송국 스튜디오, 공연장 음향·조명·방송기술 시스템 등 대한민국 방송·엔터테인먼트 기술 인력의 산실로 불리는 특성화 대학입니다.',
+          infra: 'DIMA 종합촬영소, 콘서트홀급 공연장 음향·조명 실습실, 마스터링 스튜디오, UHD 방송중계 시스템',
+          career: 'KBS·MBC·SBS 등 지상파 및 케이블 방송기술국, 대형 공연·음향 엔지니어링 기업, 하이브·SM 등 엔터사 사운드 엔지니어',
+          certifications: '무대예술전문인(음향·조명·기계), 방송통신산업기사, 무선설비산업기사'
+        },
+        susi: {
+          periods: '수시 1차 (9월) · 수시 2차 (11월) 분할 모집 (지원 횟수 제한 없음)',
+          ratio: '실기·면접 전형: 실기(또는 면접) 60~80% + 학생부 20~40% / 일반전형: 학생부 100%',
+          grades: '1~3학년 1학기 중 우수 2개 학기 전 과목 평균 등급 반영',
+          special: '음향제작과·방송기술계열은 기초 물리·음향 상식 및 전공 적성 면접·실기 평가 실시',
+          tip: '이공계열 성향과 미디어 감각을 동시에 갖춘 학생이라면 음향제작과·방송기술계열 면접에서 큰 강점을 발휘합니다.'
+        },
+        jeongsi: {
+          group: '군 구분 없음 (전문대학 정시 자율 복수지원)',
+          ratio: '수능위주 일반전형(수능 100%) / 실기·면접 전형(실기·면접 60~80% + 수능 20~40%)',
+          suneungNote: '국·수·영·탐 중 우수 2개 영역 백분위 반영',
+          carryover: '수시 1·2차 미등록 이월 인원에 따라 정시 모집인원이 확정되므로 최종 요강 확인 필수'
+        }
+      },
+      {
+        id: 'kongju-animal',
+        name: '국립공주대학교',
+        location: '충남 예산·천안·공주',
+        degreeType: '4년제 국립대',
+        category: '생명·특수동물',
+        badgeColor: 'bg-emerald-100 text-emerald-900',
+        departments: ['특수동물학과', '생명과학과', '동물자원학과'],
+        highlight: '국내 대표 특수동물 전공 · 국립대 합리적 등록금 · 동물원·실험동물·매개치료 특화',
+        info: {
+          summary: '예산캠퍼스 산업과학대학에 개설된 특수동물학과는 반려동물을 넘어 실험동물, 야생동물, 동물원 전시동물 사육 및 동물매개치료 전문 인력을 양성합니다.',
+          infra: '특수동물사육실습관, 실험동물센터, 동물행동교정훈련장, 국립대 부속 학술림 및 농장',
+          career: '에버랜드·서울대공원 등 동물원 사육사, 제약·바이오 연구소 실험동물기술원, 야생동물구조관리센터, 세관 탐지견 핸들러',
+          certifications: '실험동물기술원(1·2급), 축산기사, 생물분류기사, 반려동물행동지도사 등'
+        },
+        susi: {
+          periods: '수시 단일 모집 (9월 접수 · 4년제 수시 6회 지원 제한 적용)',
+          ratio: '학생부교과(일반전형): 교과 100% / 학생부종합(일반전형): 서류 100% (수능최저학력기준 미적용 전형 다수)',
+          grades: '국어·수학·영어·사회·과학 교과 전 과목 석차등급 반영 (진로선택과목 상위 3과목 가산)',
+          special: '농어촌학생, 특성화고교졸업자, 지역인재(충청권) 특별전형 운영',
+          tip: '학생부종합전형 지원 시 생명과학·동물복지 동아리 활동, 동물 행동 관찰 탐구 보고서 등 전공 적합성 기록이 유리합니다.'
+        },
+        jeongsi: {
+          group: '정시 나군 모집 (4년제 가·나·다군 각 1회, 최대 3회 제한 적용)',
+          ratio: '수능위주 일반전형: 수능 100% (일괄합산)',
+          suneungNote: '국어·수학·영어·탐구(1과목) 반영, 한국사 등급별 가산점 적용',
+          carryover: '수시 미충원 이월 인원 발생 시 나군 최종 모집인원 증원 공고'
+        }
+      },
+      {
+        id: 'nuch-heritage',
+        name: '한국전통문화대학교',
+        location: '충남 부여',
+        degreeType: '4년제 특수목적 국립대',
+        category: '전통문화·특수목적',
+        badgeColor: 'bg-amber-100 text-amber-900',
+        departments: ['문화유산보존과학과', '전통건축학과', '전통미술공예학과', '전통조경학과'],
+        highlight: '국가유산청 설립 특수목적 국립대 · 수시 6회 & 정시 가나다군 제한 미적용(군외 대학)',
+        info: {
+          summary: '국가유산청이 설립한 국내 유일의 전통문화·국가유산 특성화 4년제 국립대학입니다. 수시 6회 및 정시 군별 제한을 받지 않는 군외 대학으로 복수지원 전략 가치가 매우 높습니다.',
+          infra: '문화유산분석실습관, 전통건축 목공·단청 실습장, 전통도자·섬유·금속 공방, 부여 백제유적 현장 실습 연계',
+          career: '국립문화유산연구원, 국립중앙박물관 학예연구사, 국가유산수리기술자(보수·단청·조경), 문화재 보존처리 전문가',
+          certifications: '국가유산수리기술자·기능자, 박물관 및 미술관 준학예사, 건축기사, 조경기사'
+        },
+        susi: {
+          periods: '수시 모집 (일반 4년제 수시 6회 지원 제한에 포함되지 않는 군외 대학!)',
+          ratio: '전통문화인재전형(학종): 1단계 서류 100% → 2단계 1단계 60% + 면접 40% / 실기우수자전형: 실기 70% + 학생부 30%',
+          grades: '학생부종합전형은 정량적 내신 등급 외에 한국사·미술·과학 등 관련 교과 이수 및 탐구 역량 종합 평가',
+          special: '우선선발(자격증·입상실적), 사회통합전형 운영 · 국립대 수준의 낮은 등록금 및 풍부한 장학금',
+          tip: '수시 6장 카드를 모두 쓰고도 추가로 지원할 수 있는 "7번째 수시 카드"로 적극 활용하세요.'
+        },
+        jeongsi: {
+          group: '군외 모집 (가·나·다군 3회 지원 외 추가 복수 지원 가능!)',
+          ratio: '일반전형(수능위주): 수능 100% (전통미술공예학과는 수능 40% + 실기 60%)',
+          suneungNote: '국어·수학·영어·탐구(2과목) 반영, 한국사 필수 응시 및 가산점 부여',
+          carryover: '수시 이월 인원 반영 후 정시 최종 인원 확정, 등록 포기 시 충원 합격 진행'
+        }
+      },
+      {
+        id: 'kgolf-univ',
+        name: '한국골프대학교',
+        location: '강원 횡성',
+        degreeType: '전문대 2·3년제',
+        category: '스포츠·레저',
+        badgeColor: 'bg-teal-100 text-teal-800',
+        departments: ['골프경기지도과', '골프코스경영과', '골프재활과', '골프산업경영과'],
+        highlight: '국내 최초 골프 특성화 대학 · 투어프로 육성부터 잔디·코스관리·골프피트니스 특화',
+        info: {
+          summary: '투어 프로골퍼 양성뿐만 아니라 골프장 잔디·코스 관리, 골프 피트니스·재활, 클럽 피팅 등 골프 산업 전 분야의 전문 인력을 키우는 특성화 대학입니다.',
+          infra: '교내 실외 드라이빙레인지, 숏게임 연습장, 스윙분석실(트랙맨), 잔디생육실험실, 골프재활트레이닝센터',
+          career: 'KPGA·KLPGA 투어프로 및 티칭프로, 명문 골프장 코스관리팀(그린키퍼), 골프 아카데미 피트니스·재활 트레이너',
+          certifications: '생활스포츠지도사 2급(골프), 전문스포츠지도사, 잔디관리사, 건강운동관리사 연계'
+        },
+        susi: {
+          periods: '수시 1차 (9월) · 수시 2차 (11월) 분할 모집 (지원 횟수 제한 없음)',
+          ratio: '일반전형: 학생부 100% 또는 학생부 40% + 면접 60% / 실기·특기자전형: 실기(또는 입상실적) 70~80% + 학생부 20~30%',
+          grades: '1학년 1학기 ~ 3학년 1학기 중 우수 2개 학기 반영',
+          special: 'KPGA·KLPGA 준회원/정회원 및 중고골프연맹 입상자 특기자 전형 우대',
+          tip: '프로 선수가 아니더라도 골프코스경영과·골프재활과는 학생부·면접 전형으로 누구나 지원 가능하며 취업률이 높습니다.'
+        },
+        jeongsi: {
+          group: '군 구분 없음 (전문대학 정시 복수 지원 무제한)',
+          ratio: '일반전형: 학생부 60% + 면접 40% (또는 수능 반영 선택) / 실기전형: 실기 70% + 학생부 30%',
+          suneungNote: '수능 미응시자도 학생부·면접 및 실기 전형으로 정시 지원 가능',
+          carryover: '수시 미충원 이월 인원 및 2월 자율(추가) 모집 운영'
+        }
+      },
+      {
+        id: 'af-univ',
+        name: '한국농수산대학교',
+        location: '전북 전주',
+        degreeType: '3년제 특수목적 국립대',
+        category: '농수산·미래산업',
+        badgeColor: 'bg-lime-100 text-lime-900',
+        departments: ['식량작물학부', '스마트원예학부', '수산양식학부', '산업곤충학과'],
+        highlight: '입학금·수업료·기숙사비 전액 국비 지원 · 첨단 스마트팜·식량·수산양식 특수목적대',
+        info: {
+          summary: '농림축산식품부·해양수산부 소속 특수목적 국립대학으로 재학 중 등록금과 기숙사비, 실습비가 전액 국비로 지원되며, 졸업 후 일정 기간 영농·영어 의무 종사 제도를 운영합니다.',
+          infra: '첨단 유리온실 스마트팜, 아쿠아포닉스 수산양식장, 식량작물 드론·정밀농업 실습장, 해외 선진농업 연수 프로그램',
+          career: '청년창업농(정부 정착지원금 연계), 스마트팜 CEO, 종자·바이오기업 연구원, 스마트 수산양식장 경영인',
+          certifications: '종자기사, 식물보호기사, 수산질병관리사(연계), 초경량비행장치(드론) 조종자'
+        },
+        susi: {
+          periods: '수시 단일 모집 (9~10월 접수 · 4년제 수시 6회 제한 미적용 특수목적대)',
+          ratio: '일반전형: 학생부 50% + 서류(학업계획서 등) 20% + 면접 30% / 영농·영어인재 특별전형 운영',
+          grades: '고교 전 학년 교과 성적 및 출결 반영 (농수산계 고교 및 영농기반 보유자 가산점)',
+          special: '영농·영어인재 전형(부모/본인 영농기반 보유), 도시인재 전형 구분 선발',
+          tip: '국비 지원 혜택이 크므로 면접에서 졸업 후 영농·수산 창업 정착 의지와 구체적인 사업 비전을 보여주는 것이 가장 중요합니다.'
+        },
+        jeongsi: {
+          group: '군외 모집 (수시 미충원 인원 발생 시 정시 및 추가모집 실시)',
+          ratio: '수시 모집에서 대부분의 정원을 선발하며, 결원 발생 시 정시(수능·학생부·면접 합산) 선발',
+          suneungNote: '정시 실시 학과에 한해 수능 국·수·영·탐 반영 및 면접 고사 병행',
+          carryover: '수시 등록 마감 후 결원 발생 학과에 한해 1월 정시 모집 공고'
+        }
+      }
+    ];
+
+    // 상태 변수
+    let currentCategory = '전체';
+    let currentSearch = '';
+    let compareList = []; // 최대 3개 대학 ID
+    let activeModalUnivId = null;
+
+    // 초기화
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHomeFeatured();
+      renderUnivCards();
+      renderSummaryTables();
+      lucide.createIcons();
+
+      // 카테고리 필터 클릭 이벤트
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.cat-btn').forEach(b => {
+            b.classList.remove('active', 'bg-slate-900', 'text-white', 'shadow-sm', 'font-extrabold');
+            b.classList.add('bg-slate-100', 'text-slate-700', 'font-semibold');
+          });
+          btn.classList.add('active', 'bg-slate-900', 'text-white', 'shadow-sm', 'font-extrabold');
+          btn.classList.remove('bg-slate-100', 'text-slate-700', 'font-semibold');
+
+          currentCategory = btn.getAttribute('data-cat');
+          renderUnivCards();
+        });
+      });
+
+      // 탐색 탭 실시간 검색
+      const searchInput = document.getElementById('univSearchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', (e) => {
+        currentSearch = e.target.value.trim();
+        clearBtn.classList.toggle('hidden', currentSearch.length === 0);
+        renderUnivCards();
+      });
+    });
+
+    // 5대 메인 탭 전환
+    function switchMainTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.gnb-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-slate-900', 'text-white', 'shadow-sm', 'font-extrabold');
+        btn.classList.add('text-slate-600', 'hover:bg-slate-100', 'font-semibold');
+      });
+      const activeNav = document.getElementById(`nav-${tabName}`);
+      if (activeNav) {
+        activeNav.classList.add('active', 'bg-slate-900', 'text-white', 'shadow-sm', 'font-extrabold');
+        activeNav.classList.remove('text-slate-600', 'hover:bg-slate-100', 'font-semibold');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    // 히어로 빠른 검색 실행 -> 탐색 탭 이동
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      const val = document.getElementById('heroQuickSearchInput').value.trim();
+      switchMainTab('explore');
+      const searchInput = document.getElementById('univSearchInput');
+      searchInput.value = val;
+      currentSearch = val;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', val.length === 0);
+
+      // 카테고리 전체로 초기화
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.remove('active', 'bg-slate-900', 'text-white', 'shadow-sm', 'font-extrabold');
+        b.classList.add('bg-slate-100', 'text-slate-700', 'font-semibold');
+      });
+      const allBtn = document.querySelector('.cat-btn[data-cat="전체"]');
+      if (allBtn) {
+        allBtn.classList.add('active', 'bg-slate-900', 'text-white', 'shadow-sm', 'font-extrabold');
+        allBtn.classList.remove('bg-slate-100', 'text-slate-700', 'font-semibold');
+      }
+      currentCategory = '전체';
+      renderUnivCards();
+    }
+
+    function clearSearch() {
+      document.getElementById('univSearchInput').value = '';
+      currentSearch = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderUnivCards();
+    }
+
+    function resetFilters() {
+      clearSearch();
+      const allBtn = document.querySelector('.cat-btn[data-cat="전체"]');
+      if (allBtn) allBtn.click();
+    }
+
+    // 홈 탭 하이라이트 4개 대학 렌더링
+    function renderHomeFeatured() {
+      const grid = document.getElementById('homeFeaturedGrid');
+      const featured = universities.slice(0, 4);
+      grid.innerHTML = featured.map(u => `
+        <div class="rounded-2xl border border-slate-200 p-4 hover:border-amber-400 hover:shadow-md transition-all flex flex-col justify-between space-y-3 bg-slate-50/40">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <span class="px-2 py-0.5 rounded text-[11px] font-extrabold ${u.badgeColor}">${u.category}</span>
+              <span class="text-[11px] font-semibold text-slate-400">${u.location}</span>
+            </div>
+            <h4 class="font-black text-slate-900 text-base">${u.name}</h4>
+            <p class="text-xs text-slate-600 mt-1 line-clamp-2">${u.departments.join(', ')}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between gap-1.5">
+            <button onclick="openDetailModal('${u.id}', 'info')" class="text-xs font-extrabold text-blue-900 hover:underline">
+              수시·정시 요강 →
+            </button>
+            <button onclick="openConsultModal('${u.name} (${u.departments[0]})')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500 text-amber-800 hover:text-slate-950 text-[11px] font-extrabold transition-colors">
+              상담 신청
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 탐색 탭 대학 카드 렌더링
+    function renderUnivCards() {
+      const grid = document.getElementById('univCardsGrid');
+      const emptyState = document.getElementById('emptySearchState');
+      const countEl = document.getElementById('resultCount');
+
+      const filtered = universities.filter(u => {
+        const matchCat = currentCategory === '전체' || u.category === currentCategory;
+        const q = currentSearch.toLowerCase();
+        const matchQuery = !q ||
+          u.name.toLowerCase().includes(q) ||
+          u.location.toLowerCase().includes(q) ||
+          u.category.toLowerCase().includes(q) ||
+          u.highlight.toLowerCase().includes(q) ||
+          u.departments.some(d => d.toLowerCase().includes(q));
+        return matchCat && matchQuery;
+      });
+
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(u => {
+        const isCompared = compareList.includes(u.id);
+        const prefillLabel = `${u.name} (${u.departments.slice(0, 2).join(', ')})`;
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:border-slate-300 transition-all flex flex-col justify-between overflow-hidden group">
+            <div class="p-6 space-y-4">
+              <!-- 상단 메타 뱃지 -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${u.badgeColor}">${u.category}</span>
+                <span class="text-xs font-semibold text-slate-500 flex items-center gap-1">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i>
+                  ${u.location}
+                </span>
+              </div>
+
+              <!-- 대학명 & 학제 -->
+              <div>
+                <div class="text-xs font-bold text-blue-800 mb-0.5">${u.degreeType}</div>
+                <h3 onclick="openDetailModal('${u.id}', 'info')" class="text-xl font-black text-slate-900 group-hover:text-blue-900 transition-colors cursor-pointer">
+                  ${u.name}
+                </h3>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${u.highlight}</p>
+              </div>
+
+              <!-- 대표 학과 태그 -->
+              <div>
+                <div class="text-[11px] font-bold text-slate-400 uppercase mb-1.5">대표 특화 학과</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${u.departments.map(dept => `
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 text-xs font-semibold">${dept}</span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- 수시 / 정시 요약 배지 분리 버튼 -->
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="openDetailModal('${u.id}', 'susi')" class="p-2.5 rounded-xl bg-emerald-50/80 hover:bg-emerald-100 border border-emerald-200/80 text-left transition-colors">
+                  <div class="flex items-center justify-between text-[11px] font-extrabold text-emerald-800">
+                    <span>수시 핵심</span>
+                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                  </div>
+                  <p class="text-[11px] text-slate-600 mt-0.5 line-clamp-1">${u.susi.periods.split('(')[0]}</p>
+                </button>
+                <button onclick="openDetailModal('${u.id}', 'jeongsi')" class="p-2.5 rounded-xl bg-indigo-50/80 hover:bg-indigo-100 border border-indigo-200/80 text-left transition-colors">
+                  <div class="flex items-center justify-between text-[11px] font-extrabold text-indigo-800">
+                    <span>정시 핵심</span>
+                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                  </div>
+                  <p class="text-[11px] text-slate-600 mt-0.5 line-clamp-1">${u.jeongsi.group.split('(')[0]}</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- 카드 하단 액션 영역 (요강 보기 + 비교함 + 맞춤 컨설팅 신청) -->
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 space-y-2">
+              <div class="flex items-center gap-2">
+                <button onclick="openDetailModal('${u.id}', 'info')" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold flex items-center justify-center gap-1 transition-colors">
+                  <span>상세 요강 보기</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="toggleCompare('${u.id}')" class="py-2 px-3 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1 ${
+                  isCompared
+                    ? 'bg-blue-800 text-white shadow-sm'
+                    : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
+                }">
+                  <i data-lucide="${isCompared ? 'check' : 'plus'}" class="w-3.5 h-3.5"></i>
+                  <span>${isCompared ? '비교중' : '비교함'}</span>
+                </button>
+              </div>
+              <button onclick="openConsultModal('${prefillLabel}')" class="w-full py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500 text-amber-900 hover:text-slate-950 border border-amber-500/30 text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all">
+                <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                <span>이 학과 맞춤 컨설팅 신청</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // 수시·정시 탭 내 요약 테이블 자동 생성
+    function renderSummaryTables() {
+      const susiBody = document.getElementById('susiSummaryTableBody');
+      const jeongsiBody = document.getElementById('jeongsiSummaryTableBody');
+
+      susiBody.innerHTML = universities.map(u => `
+        <tr class="hover:bg-slate-50/80">
+          <td class="py-3.5 px-4 font-extrabold text-slate-900">
+            ${u.name}
+            <span class="block text-[11px] font-normal text-slate-500">${u.departments.slice(0, 2).join(', ')}</span>
+          </td>
+          <td class="py-3.5 px-4 text-xs text-slate-700 font-semibold">${u.susi.periods}</td>
+          <td class="py-3.5 px-4 text-xs text-slate-700">${u.susi.ratio}</td>
+          <td class="py-3.5 px-4 text-xs text-slate-600">${u.susi.tip}</td>
+          <td class="py-3.5 px-4 text-center">
+            <button onclick="openDetailModal('${u.id}', 'susi')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap">
+              수시 상세
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      jeongsiBody.innerHTML = universities.map(u => `
+        <tr class="hover:bg-slate-50/80">
+          <td class="py-3.5 px-4 font-extrabold text-slate-900">
+            ${u.name}
+            <span class="block text-[11px] font-normal text-slate-500">${u.departments.slice(0, 2).join(', ')}</span>
+          </td>
+          <td class="py-3.5 px-4 text-xs text-indigo-800 font-bold">${u.jeongsi.group}</td>
+          <td class="py-3.5 px-4 text-xs text-slate-700">${u.jeongsi.ratio}</td>
+          <td class="py-3.5 px-4 text-xs text-slate-600">${u.jeongsi.suneungNote}</td>
+          <td class="py-3.5 px-4 text-center">
+            <button onclick="openDetailModal('${u.id}', 'jeongsi')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold whitespace-nowrap">
+              정시 상세
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // 대학 상세 요강 모달 열기
+    function openDetailModal(univId, defaultSubTab = 'info') {
+      const univ = universities.find(u => u.id === univId);
+      if (!univ) return;
+
+      activeModalUnivId = univId;
+      document.getElementById('modalUnivName').textContent = univ.name;
+      document.getElementById('modalDepts').textContent = `대표 학과: ${univ.departments.join(' · ')}`;
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-md bg-amber-500 text-slate-950 text-xs font-extrabold">${univ.category}</span>
+        <span class="px-2.5 py-0.5 rounded-md bg-white/15 text-white text-xs font-semibold">${univ.degreeType}</span>
+        <span class="px-2.5 py-0.5 rounded-md bg-white/15 text-slate-200 text-xs font-semibold">${univ.location}</span>
+      `;
+
+      // 모달 하단 1:1 컨설팅 신청 버튼 연동
+      const bookBtn = document.getElementById('modalBookConsultBtn');
+      bookBtn.onclick = () => {
+        closeDetailModal();
+        openConsultModal(`${univ.name} (${univ.departments.join(', ')})`);
+      };
+
+      updateModalCompareButton();
+      switchModalTab(defaultSubTab);
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function updateModalCompareButton() {
+      const btn = document.getElementById('modalCompareToggleBtn');
+      const isCompared = compareList.includes(activeModalUnivId);
+      btn.onclick = () => {
+        toggleCompare(activeModalUnivId);
+        updateModalCompareButton();
+      };
+      if (isCompared) {
+        btn.className = 'px-4 py-2.5 rounded-xl bg-blue-800 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5';
+        btn.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i><span>비교함 담김 (해제)</span>`;
+      } else {
+        btn.className = 'px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5';
+        btn.innerHTML = `<i data-lucide="plus-circle" class="w-4 h-4"></i><span>비교함 담기</span>`;
+      }
+      lucide.createIcons();
+    }
+
+    // 모달 내부 3개 탭 전환
+    function switchModalTab(subTab) {
+      const univ = universities.find(u => u.id === activeModalUnivId);
+      if (!univ) return;
+
+      ['info', 'susi', 'jeongsi'].forEach(t => {
+        const el = document.getElementById(`mTab-${t}`);
+        if (t === subTab) {
+          el.className = 'modal-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold bg-white text-slate-900 border-t border-x border-slate-200 flex items-center gap-1.5 whitespace-nowrap shadow-sm';
+        } else {
+          el.className = 'modal-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 whitespace-nowrap';
+        }
+      });
+
+      const body = document.getElementById('modalBodyContent');
+
+      if (subTab === 'info') {
+        body.innerHTML = `
+          <div class="tab-fade-in space-y-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <h4 class="font-extrabold text-slate-900 mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+                <span>대학 및 학과 핵심 특징</span>
+              </h4>
+              <p class="text-slate-700 leading-relaxed">${univ.info.summary}</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl border border-slate-200">
+                <div class="text-xs font-extrabold text-blue-900 mb-1">실습 및 교육 인프라</div>
+                <p class="text-slate-700">${univ.info.infra}</p>
+              </div>
+              <div class="p-4 rounded-2xl border border-slate-200">
+                <div class="text-xs font-extrabold text-emerald-700 mb-1">취득 가능 자격증</div>
+                <p class="text-slate-700">${univ.info.certifications}</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <div class="text-xs font-extrabold text-amber-900 mb-1">졸업 후 주요 진로 및 협약 기업</div>
+              <p class="text-slate-800 font-semibold">${univ.info.career}</p>
+            </div>
+          </div>
+        `;
+      } else if (subTab === 'susi') {
+        body.innerHTML = `
+          <div class="tab-fade-in space-y-4">
+            <div class="flex items-center justify-between bg-emerald-700 text-white px-4 py-3 rounded-xl">
+              <span class="font-extrabold text-sm">수시 모집 세부 전형 항목</span>
+              <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full">학생부 · 면접 · 실기</span>
+            </div>
+            <div class="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden">
+              <div class="p-4 bg-white">
+                <div class="text-xs font-extrabold text-emerald-700 mb-1">1. 모집 시기 및 지원 제한</div>
+                <p class="text-slate-800 font-semibold">${univ.susi.periods}</p>
+              </div>
+              <div class="p-4 bg-slate-50/60">
+                <div class="text-xs font-extrabold text-emerald-700 mb-1">2. 주요 전형 및 반영 비율</div>
+                <p class="text-slate-800 font-semibold">${univ.susi.ratio}</p>
+              </div>
+              <div class="p-4 bg-white">
+                <div class="text-xs font-extrabold text-emerald-700 mb-1">3. 학생부 내신 반영 방식</div>
+                <p class="text-slate-800">${univ.susi.grades}</p>
+              </div>
+              <div class="p-4 bg-slate-50/60">
+                <div class="text-xs font-extrabold text-emerald-700 mb-1">4. 면접·실기 및 특별전형 안내</div>
+                <p class="text-slate-800">${univ.susi.special}</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-2.5">
+              <i data-lucide="lightbulb" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+              <div>
+                <div class="text-xs font-black text-amber-900">인생역전 수시 합격 공략 TIP</div>
+                <p class="text-slate-700 text-xs sm:text-sm mt-0.5">${univ.susi.tip}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (subTab === 'jeongsi') {
+        body.innerHTML = `
+          <div class="tab-fade-in space-y-4">
+            <div class="flex items-center justify-between bg-indigo-700 text-white px-4 py-3 rounded-xl">
+              <span class="font-extrabold text-sm">정시 모집 세부 전형 항목</span>
+              <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full">모집군 · 수능/비수능 · 이월</span>
+            </div>
+            <div class="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden">
+              <div class="p-4 bg-white">
+                <div class="text-xs font-extrabold text-indigo-700 mb-1">1. 모집군 및 지원 원칙</div>
+                <p class="text-slate-800 font-semibold">${univ.jeongsi.group}</p>
+              </div>
+              <div class="p-4 bg-slate-50/60">
+                <div class="text-xs font-extrabold text-indigo-700 mb-1">2. 정시 전형 유형 및 반영 비율</div>
+                <p class="text-slate-800 font-semibold">${univ.jeongsi.ratio}</p>
+              </div>
+              <div class="p-4 bg-white">
+                <div class="text-xs font-extrabold text-indigo-700 mb-1">3. 수능 반영 영역 및 비수능 전형 여부</div>
+                <p class="text-slate-800">${univ.jeongsi.suneungNote}</p>
+              </div>
+              <div class="p-4 bg-slate-50/60">
+                <div class="text-xs font-extrabold text-indigo-700 mb-1">4. 수시 이월 인원 및 추가모집 안내</div>
+                <p class="text-slate-800">${univ.jeongsi.carryover}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      lucide.createIcons();
+    }
+
+    // 비교함 담기/해제
+    function toggleCompare(univId) {
+      const idx = compareList.indexOf(univId);
+      if (idx > -1) {
+        compareList.splice(idx, 1);
+        showToast('비교함에서 제외되었습니다.');
+      } else {
+        if (compareList.length >= 3) {
+          showToast('비교함에는 최대 3개 대학까지 담을 수 있습니다.');
+          return;
+        }
+        compareList.push(univId);
+        const univ = universities.find(u => u.id === univId);
+        showToast(`'${univ.name}'이(가) 비교함에 추가되었습니다.`);
+      }
+      renderUnivCards();
+      updateFloatingCompareBar();
+    }
+
+    function clearCompare() {
+      compareList = [];
+      renderUnivCards();
+      updateFloatingCompareBar();
+      showToast('비교함이 초기화되었습니다.');
+    }
+
+    function updateFloatingCompareBar() {
+      const bar = document.getElementById('floatingCompareBar');
+      const kakaoBtn = document.getElementById('floatingKakaoBtn');
+      const countText = document.getElementById('compareCountText');
+      const mobileBadge = document.getElementById('mobileCompareBadge');
+      const chipsContainer = document.getElementById('compareChipsContainer');
+
+      countText.textContent = compareList.length;
+      mobileBadge.textContent = compareList.length;
+
+      if (compareList.length > 0) {
+        bar.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+        bar.classList.add('translate-y-0', 'opacity-100');
+        if (kakaoBtn) {
+          kakaoBtn.classList.remove('bottom-5');
+          kakaoBtn.classList.add('bottom-24', 'sm:bottom-20');
+        }
+      } else {
+        bar.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+        bar.classList.remove('translate-y-0', 'opacity-100');
+        if (kakaoBtn) {
+          kakaoBtn.classList.remove('bottom-24', 'sm:bottom-20');
+          kakaoBtn.classList.add('bottom-5');
+        }
+      }
+
+      chipsContainer.innerHTML = compareList.map(id => {
+        const u = universities.find(item => item.id === id);
+        return `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/15 text-xs font-bold whitespace-nowrap">
+            <span>${u.name}</span>
+            <button onclick="toggleCompare('${id}')" class="text-slate-300 hover:text-white">
+              <i data-lucide="x" class="w-3 h-3"></i>
+            </button>
+          </span>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function openCompareModal() {
+      if (compareList.length === 0) {
+        showToast('먼저 특색대학 탐색 탭에서 비교할 대학을 1~3개 담아주세요.');
+        return;
+      }
+
+      const selected = compareList.map(id => universities.find(u => u.id === id));
+      const body = document.getElementById('compareModalBody');
+
+      body.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[680px] text-sm">
+            <thead>
+              <tr class="border-b-2 border-slate-200">
+                <th class="py-3 px-4 bg-slate-50 font-black text-slate-700 w-36">비교 항목</th>
+                ${selected.map(u => `
+                  <th class="py-3 px-4 bg-slate-50 align-top">
+                    <span class="inline-block px-2 py-0.5 rounded text-[11px] font-extrabold ${u.badgeColor} mb-1">${u.category}</span>
+                    <div class="text-base font-black text-slate-900">${u.name}</div>
+                    <div class="text-xs font-normal text-slate-500">${u.location} · ${u.degreeType}</div>
+                  </th>
+                `).join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-3.5 px-4 font-extrabold text-slate-800 bg-slate-50/50">학제 및 대표학과</td>
+                ${selected.map(u => `<td class="py-3.5 px-4 font-semibold text-slate-800">${u.departments.join(', ')}</td>`).join('')}
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-extrabold text-slate-800 bg-slate-50/50">핵심 특화분야</td>
+                ${selected.map(u => `<td class="py-3.5 px-4 text-slate-700">${u.highlight}</td>`).join('')}
+              </tr>
+              <tr class="bg-emerald-50/30">
+                <td class="py-3.5 px-4 font-extrabold text-emerald-800 bg-emerald-50/80">[수시] 핵심전형</td>
+                ${selected.map(u => `
+                  <td class="py-3.5 px-4 text-slate-700 space-y-1">
+                    <div class="font-bold text-emerald-700 text-xs">${u.susi.periods}</div>
+                    <div>${u.susi.ratio}</div>
+                  </td>
+                `).join('')}
+              </tr>
+              <tr class="bg-indigo-50/30">
+                <td class="py-3.5 px-4 font-extrabold text-indigo-800 bg-indigo-50/80">[정시] 핵심전형</td>
+                ${selected.map(u => `
+                  <td class="py-3.5 px-4 text-slate-700 space-y-1">
+                    <div class="font-bold text-indigo-700 text-xs">${u.jeongsi.group}</div>
+                    <div>${u.jeongsi.ratio}</div>
+                  </td>
+                `).join('')}
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-extrabold text-slate-800 bg-slate-50/50">취업·진로 강점</td>
+                ${selected.map(u => `<td class="py-3.5 px-4 text-slate-700 text-xs leading-relaxed">${u.info.career}</td>`).join('')}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      const modal = document.getElementById('compareModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeCompareModal() {
+      const modal = document.getElementById('compareModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function bookFromCompare() {
+      const names = compareList.map(id => universities.find(u => u.id === id).name).join(' vs ');
+      closeCompareModal();
+      openConsultModal(`[비교 조합 상담] ${names}`);
+    }
+
+    // 1:1 컨설팅 글로벌 예약 모달 열기 (학과/패키지 자동 입력 지원)
+    function openConsultModal(prefillTarget = '', prefillNotes = '') {
+      const modal = document.getElementById('consultModal');
+      const form = document.getElementById('modalBookingForm');
+      const receipt = document.getElementById('modalBookingReceipt');
+
+      form.classList.remove('hidden');
+      receipt.classList.add('hidden');
+
+      if (prefillTarget) {
+        document.getElementById('modalTargetUnivInput').value = prefillTarget;
+      }
+      if (prefillNotes) {
+        document.getElementById('modalNotesInput').value = prefillNotes;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeConsultModal() {
+      const modal = document.getElementById('consultModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // 컨설팅 탭 내 패키지 선택 시 하단 인라인 폼으로 스크롤 및 자동 입력
+    function selectProgramForForm(programName) {
+      const targetInput = document.getElementById('inlineTargetUnivInput');
+      targetInput.value = `[선택 프로그램] ${programName}`;
+      const formSec = document.getElementById('inlineConsultFormSection');
+      formSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`'${programName}'이(가) 신청서에 입력되었습니다.`);
+    }
+
+    // 인생역전 합격 전략 진단기 실행
+    function runDiagnosis() {
+      const gradeTier = document.getElementById('diagGradeTier').value;
+      const weapon = document.getElementById('diagWeapon').value;
+      const field = document.getElementById('diagField').value;
+
+      const matched = universities.filter(u => u.category === field);
+
+      let headline = '';
+      let susiAdvice = '';
+      let jeongsiAdvice = '';
+
+      if (gradeTier === 'grade45' || gradeTier === 'grade69') {
+        headline = '내신 한계 돌파형 · 면접·실기·비수능 정시 입체 역전 로드맵';
+        susiAdvice = '전 학년 평균 내신 대신 "최우수 2개 학기"만 반영하는 전문대 수시 1·2차 전형과, 학생부 비중을 낮추고 면접·포트폴리오를 60~100% 반영하는 전형을 집중 공략하세요.';
+        jeongsiAdvice = '수능 점수가 불리하더라도 한국승강기대·한국골프대 등 정시에서 학생부·면접으로 선발하는 비수능 정시 전형과 2월 자율모집까지 복수 지원 라인을 구축해야 합니다.';
+      } else if (gradeTier === 'grade13') {
+        headline = '상위권 안정·장학 트랙 · 국립대 및 군외 특수목적대 추가 카드 전략';
+        susiAdvice = '일반 4년제 수시 6장 외에 수시 6회 제한을 받지 않는 한국전통문화대·한국농수산대를 추가 카드로 활용하고, 전문대 최상위 장학 트랙을 함께 확보하세요.';
+        jeongsiAdvice = '4년제 가·나·다군 3회 지원과 별개로 군외 대학 및 수능 2~3개 영역 우수 조합 대학을 배치해 합격 안정성을 극대화할 수 있습니다.';
+      } else {
+        headline = '검정고시·N수·성인학습자 맞춤형 · 비교내신 및 비수능 전형 공략';
+        susiAdvice = '검정고시 성적 환산이 유리하거나 면접 100%·실기 위주 전형, 만학도·성인재직자 특별전형을 운영하는 특성화 대학 수시 1·2차를 적극 활용하세요.';
+        jeongsiAdvice = '수능 응시 여부에 따라 수능 2개 영역 선택 반영 전형 또는 비수능 학생부·면접 정시 전형을 병행 지원할 수 있습니다.';
+      }
+
+      if (weapon === 'practical') {
+        susiAdvice += ' 특히 보유하신 실기·포트폴리오 역량은 청강대·한국영상대·동아방송예술대 면접/실기 전형에서 내신 3~4등급 이상의 변별력을 발휘합니다.';
+      } else if (weapon === 'suneung') {
+        jeongsiAdvice += ' 강점인 수능 2~3개 영역 백분위 조합을 극대화하면 정시에서 수시보다 한 단계 높은 학과 진학이 가능합니다.';
+      }
+
+      const univNames = matched.map(u => u.name).join(', ');
+      const diagSummaryForBooking = `[합격진단 결과 연계] ${headline} / 추천대학: ${univNames}`;
+      const diagNotesForBooking = `진단 요약 - 수시전략: ${susiAdvice} / 정시전략: ${jeongsiAdvice}`;
+
+      const resultBox = document.getElementById('diagnosisResultBox');
+      resultBox.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
+            <div>
+              <span class="text-xs font-black text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">인생역전 맞춤 진단 리포트</span>
+              <h4 class="text-lg font-black text-slate-900 mt-1">${headline}</h4>
+            </div>
+            <button onclick='openConsultModal(${JSON.stringify(diagSummaryForBooking)}, ${JSON.stringify(diagNotesForBooking)})' class="shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-black flex items-center gap-1.5 shadow">
+              <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+              <span>진단 결과 첨부해 1:1 상담 예약</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="font-extrabold text-emerald-800 mb-1 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                <span>추천 수시 전략</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed">${susiAdvice}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+              <div class="font-extrabold text-indigo-800 mb-1 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                <span>추천 정시 전략</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed">${jeongsiAdvice}</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-extrabold text-slate-500 mb-2">선택 분야 추천 특성화 대학교 (요강 확인 및 즉시 상담 가능)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${matched.map(u => `
+                <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+                  <div>
+                    <div class="text-xs font-bold text-blue-900">${u.degreeType} · ${u.location}</div>
+                    <div class="font-black text-slate-900">${u.name}</div>
+                    <div class="text-xs text-slate-600 mt-0.5">${u.departments.join(', ')}</div>
+                  </div>
+                  <button onclick="openDetailModal('${u.id}', 'info')" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">
+                    요강 보기
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      resultBox.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    // 1:1 컨설팅 신청 폼 제출 및 확인증 렌더링 (인라인/모달 공용)
+    function submitConsultForm(e, source) {
+      e.preventDefault();
+      const form = e.target;
+      const formData = new FormData(form);
+
+      const role = formData.get('role');
+      const name = formData.get('name');
+      const phone = formData.get('phone');
+      const gradeStatus = formData.get('gradeStatus');
+      const admissionTrack = formData.get('admissionTrack');
+      const method = formData.get('method');
+      const targetUniv = formData.get('targetUniv') || '종합 진로·학과 추천 요청';
+      const notes = formData.get('notes') || '사전 분석 후 맞춤 전략 상담 희망';
+
+      const receiptHtml = `
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center">
+              <i data-lucide="check" class="w-5 h-5"></i>
+            </span>
+            <div>
+              <h4 class="text-base font-black text-slate-900">1:1 컨설팅 예약 접수가 완료되었습니다</h4>
+              <p class="text-xs text-slate-500">전담 입시진로 컨설턴트가 배정되어 입력하신 연락처로 안내드립니다.</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold">접수완료</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm bg-white p-4 rounded-xl border border-slate-200">
+          <div><span class="text-slate-400 font-semibold">신청자:</span> <strong class="text-slate-900">${name} (${role})</strong></div>
+          <div><span class="text-slate-400 font-semibold">연락처:</span> <strong class="text-slate-900">${phone}</strong></div>
+          <div><span class="text-slate-400 font-semibold">학년·상태:</span> <strong class="text-slate-900">${gradeStatus}</strong></div>
+          <div><span class="text-slate-400 font-semibold">상담 방식:</span> <strong class="text-blue-900">${method}</strong></div>
+          <div class="sm:col-span-2"><span class="text-slate-400 font-semibold">희망 전형:</span> <strong class="text-emerald-700">${admissionTrack}</strong></div>
+          <div class="sm:col-span-2"><span class="text-slate-400 font-semibold">관심 대학·학과:</span> <strong class="text-slate-900">${targetUniv}</strong></div>
+          <div class="sm:col-span-2 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+            <span class="font-bold text-slate-700">고민 내용:</span> ${notes}
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" onclick="resetBookingForm('${source}')" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-bold hover:bg-slate-100">
+            추가 상담 신청하기
+          </button>
+          ${source === 'modal' ? `<button type="button" onclick="closeConsultModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">닫기</button>` : ''}
+        </div>
+      `;
+
+      if (source === 'inline') {
+        form.classList.add('hidden');
+        const box = document.getElementById('inlineBookingReceipt');
+        box.innerHTML = receiptHtml;
+        box.classList.remove('hidden');
+      } else {
+        form.classList.add('hidden');
+        const box = document.getElementById('modalBookingReceipt');
+        box.innerHTML = receiptHtml;
+        box.classList.remove('hidden');
+      }
+
+      lucide.createIcons();
+      showToast(`${name}님의 1:1 입시진로컨설팅 예약이 정상 접수되었습니다.`);
+    }
+
+    function resetBookingForm(source) {
+      if (source === 'inline') {
+        const form = document.getElementById('inlineBookingForm');
+        form.reset();
+        form.classList.remove('hidden');
+        document.getElementById('inlineBookingReceipt').classList.add('hidden');
+      } else {
+        const form = document.getElementById('modalBookingForm');
+        form.reset();
+        form.classList.remove('hidden');
+        document.getElementById('modalBookingReceipt').classList.add('hidden');
+      }
+    }
+
+    // 토스트 알림
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+
+      toast.classList.remove('opacity-0', 'translate-x-8');
+      toast.classList.add('opacity-100', 'translate-x-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-x-8');
+        toast.classList.remove('opacity-100', 'translate-x-0');
+      }, 2800);
+    }
+
+    // ESC 키로 모달 닫기
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDetailModal();
+        closeCompareModal();
+        closeConsultModal();
+      }
+    });
+  </script>
+</body>
+</html>
