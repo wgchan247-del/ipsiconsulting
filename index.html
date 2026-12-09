@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 정시 인생역전 입시 컨설팅 대시보드 | 2등급 이하 맞춤 가·나·다군 전략</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for Data Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Pretendard & Noto Sans KR -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070E1B',
+                            900: '#0B132B',
+                            800: '#1C2541',
+                            700: '#3A506B',
+                        },
+                        emerald: {
+                            450: '#10B981',
+                            550: '#059669',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F3F5F9;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        /* Custom Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #0B132B;
+            border: 3px solid #10B981;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #CBD5E1;
+            border-radius: 999px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .gradient-navy {
+            background: linear-gradient(135deg, #070E1B 0%, #1C2541 65%, #233554 100%);
+        }
+        .badge-glow {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.35);
+        }
+        /* Hide scrollbar for horizontal tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Navigation & Hero Strategic Briefing -->
+    <header class="gradient-navy text-white shadow-xl border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+            <!-- Top Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-700/60">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-300 flex items-center justify-center text-navy-950 font-black text-xl shadow-lg">
+                        27
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">2027 정시 실전 배치</span>
+                            <span class="text-xs text-slate-400">백분위 75~95 구간 집중 공략</span>
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">
+                            수능 2등급 이하 <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">인생역전 정시 컨설팅</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="openModal('strategy-modal')" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                        <i class="fa-solid fa-scale-balanced text-amber-400"></i>
+                        <span>반영비·영어감점 유불리표</span>
+                    </button>
+                    <button onclick="scrollToPortfolio()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-lg transition">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>내 원서 3장 점검 (<span id="header-portfolio-count">0</span>/3)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2027 Admissions Major Shifts Ticker & 3 Core Rules -->
+            <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- 2027 Key Changes Banner -->
+                <div class="lg:col-span-5 bg-navy-950/70 rounded-2xl p-4 sm:p-5 border border-slate-700/70 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-xs font-bold text-amber-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-bolt"></i> 2027학년도 정시 핵심 지각변동
+                            </span>
+                            <span class="text-[11px] text-slate-400">군 이동 & 신설 무전공 변수</span>
+                        </div>
+                        <ul class="space-y-2 text-xs sm:text-[13px] text-slate-200 leading-relaxed">
+                            <li class="flex items-start gap-2">
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold text-[10px] shrink-0 mt-0.5">군이동</span>
+                                <span><strong>건국대</strong> 전기전자·컴공 <span class="text-emerald-300 font-semibold">가군 이동</span> 및 다군 자유전공 재편으로 연쇄 컷 변동</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px] shrink-0 mt-0.5">다군확대</span>
+                                <span><strong>성균관대</strong> 다군 인공지능학과 신설·모집확대 및 글경 다군 변수로 상위권 분산</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold text-[10px] shrink-0 mt-0.5">틈새공략</span>
+                                <span><strong>동국대</strong> 사범대 다군·경찰행정 나군 이동, <strong>국민대·덕성여대</strong> 다군 무전공 대폭 확대</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                        <span>* 실제 2027 대입 시행계획 반영 시뮬레이션 데이터</span>
+                        <span class="text-emerald-400 font-semibold">충원율 급등 구간 포착</span>
+                    </div>
+                </div>
+
+                <!-- 3 Golden Rules for 2nd Tier & Below -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div class="bg-slate-800/60 rounded-2xl p-4 border border-slate-700/60 hover:border-emerald-500/50 transition">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold mb-2.5">01</div>
+                        <h3 class="font-bold text-sm text-white mb-1">반영비율 유불리 극대화</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            평백 86이라도 수학이 94라면 수학 40~45% 반영 대학 지원 시 <strong>평백 90대 초반</strong>과 동등한 환산점수 확보 가능!
+                        </p>
+                    </div>
+                    <div class="bg-slate-800/60 rounded-2xl p-4 border border-slate-700/60 hover:border-amber-500/50 transition">
+                        <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold mb-2.5">02</div>
+                        <h3 class="font-bold text-sm text-white mb-1">군 이동·신설 무전공</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            입결 데이터가 없는 <strong>신설 첨단학과</strong>나 <strong>군 이동 모집단위</strong>는 수험생 심리적 회피로 펑크(추합 폭발) 확률 급증!
+                        </p>
+                    </div>
+                    <div class="bg-slate-800/60 rounded-2xl p-4 border border-slate-700/60 hover:border-sky-500/50 transition">
+                        <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center font-bold mb-2.5">03</div>
+                        <h3 class="font-bold text-sm text-white mb-1">영어 감점 방어 설계</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            영어 2~3등급은 등급 간 격차가 좁은 대학(한양대·건국대·국민대 등)을 선택해 국·수·탐 강점으로 완벽 상쇄!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- SECTION 1: Interactive Score Simulator & Profile Analyzer -->
+        <section class="glass-card rounded-3xl shadow-sm p-5 sm:p-7 border border-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                <div>
+                    <span class="text-xs font-extrabold text-emerald-600 uppercase tracking-wider">STEP 01. 실시간 성적 분석기</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-navy-900 mt-0.5">수능 성적 입력 및 강점 유형 진단</h2>
+                </div>
+                <!-- Preset Buttons for Quick Testing -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs text-slate-500 font-medium mr-1">빠른 예시 적용:</span>
+                    <button onclick="applyPreset('nature_math')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-xs font-semibold text-slate-700 border border-slate-200 transition">
+                        자연·수학강점 (평백 88.3)
+                    </button>
+                    <button onclick="applyPreset('human_kor')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-xs font-semibold text-slate-700 border border-slate-200 transition">
+                        인문·국어강점 (평백 89.0)
+                    </button>
+                    <button onclick="applyPreset('mid_tier')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-amber-50 hover:text-amber-700 text-xs font-semibold text-slate-700 border border-slate-200 transition">
+                        3등급대 역전형 (평백 82.0)
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-center">
+                <!-- Left: Controls (7 cols) -->
+                <div class="lg:col-span-7 space-y-5">
+                    <!-- Track Selection & English Grade -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-2">지원 계열 선택</label>
+                            <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200" id="track-selector">
+                                <button type="button" data-track="natural" onclick="setTrack('natural')" class="track-btn py-2 px-2 rounded-lg text-xs font-extrabold bg-navy-900 text-white shadow-sm transition">
+                                    자연계열
+                                </button>
+                                <button type="button" data-track="humanities" onclick="setTrack('humanities')" class="track-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">
+                                    인문계열
+                                </button>
+                                <button type="button" data-track="free" onclick="setTrack('free')" class="track-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">
+                                    통합·무전공
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-2">영어 등급 (절대평가)</label>
+                            <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200" id="eng-selector">
+                                <button type="button" data-eng="1" onclick="setEnglish(1)" class="eng-btn py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">1등급</button>
+                                <button type="button" data-eng="2" onclick="setEnglish(2)" class="eng-btn py-2 rounded-lg text-xs font-extrabold bg-emerald-600 text-white shadow-sm transition">2등급</button>
+                                <button type="button" data-eng="3" onclick="setEnglish(3)" class="eng-btn py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">3등급</button>
+                                <button type="button" data-eng="4" onclick="setEnglish(4)" class="eng-btn py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">4등급</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Percentile Sliders -->
+                    <div class="space-y-4 bg-slate-50/80 p-4 rounded-2xl border border-slate-200/80">
+                        <!-- Korean -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label class="text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span> 국어 백분위
+                                    <span id="kor-grade-badge" class="text-[11px] px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 font-bold">2등급</span>
+                                </label>
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" id="kor-input" min="60" max="100" value="89" oninput="syncScore('kor', this.value)" class="w-16 text-right font-extrabold text-sm text-navy-900 bg-white border border-slate-300 rounded-lg px-2 py-1 focus:outline-none focus:border-emerald-500">
+                                    <span class="text-xs font-bold text-slate-500">%</span>
+                                </div>
+                            </div>
+                            <input type="range" id="kor-slider" min="60" max="100" value="89" oninput="syncScore('kor', this.value)">
+                        </div>
+
+                        <!-- Math -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label class="text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> 수학 백분위
+                                    <span id="math-grade-badge" class="text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">2등급</span>
+                                </label>
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" id="math-input" min="60" max="100" value="92" oninput="syncScore('math', this.value)" class="w-16 text-right font-extrabold text-sm text-navy-900 bg-white border border-slate-300 rounded-lg px-2 py-1 focus:outline-none focus:border-emerald-500">
+                                    <span class="text-xs font-bold text-slate-500">%</span>
+                                </div>
+                            </div>
+                            <input type="range" id="math-slider" min="60" max="100" value="92" oninput="syncScore('math', this.value)">
+                        </div>
+
+                        <!-- Inquiry Avg -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label class="text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> 탐구 평균 백분위 (2과목 평균)
+                                    <span id="inq-grade-badge" class="text-[11px] px-2 py-0.5 rounded bg-amber-100 text-amber-700 font-bold">3등급</span>
+                                </label>
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" id="inq-input" min="60" max="100" value="84" oninput="syncScore('inq', this.value)" class="w-16 text-right font-extrabold text-sm text-navy-900 bg-white border border-slate-300 rounded-lg px-2 py-1 focus:outline-none focus:border-emerald-500">
+                                    <span class="text-xs font-bold text-slate-500">%</span>
+                                </div>
+                            </div>
+                            <input type="range" id="inq-slider" min="60" max="100" value="84" oninput="syncScore('inq', this.value)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Diagnosis Result Card & Radar Chart (5 cols) -->
+                <div class="lg:col-span-5 bg-navy-900 text-white rounded-2xl p-5 sm:p-6 shadow-lg relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
+                    
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">AI 성적 패턴 정밀 진단</span>
+                            <h3 id="pattern-title" class="text-lg sm:text-xl font-extrabold mt-0.5 text-white">수학 집중 강점형 (이공계 역전 최적)</h3>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="text-[11px] text-slate-400 block">국·수·탐 평균 백분위</span>
+                            <span id="avg-percentile-display" class="text-2xl sm:text-3xl font-black text-amber-400">88.33</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center mt-4">
+                        <div class="sm:col-span-5 h-36 flex items-center justify-center">
+                            <canvas id="scoreRadarChart"></canvas>
+                        </div>
+                        <div class="sm:col-span-7 space-y-2.5 text-xs">
+                            <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/80">
+                                <div class="text-emerald-300 font-bold mb-1 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-arrow-trend-up"></i> 환산점수 점프 보너스
+                                </div>
+                                <p id="pattern-desc" class="text-slate-300 leading-relaxed">
+                                    수학 반영비율 35~45% 대학 지원 시 단순 평균 대비 <strong class="text-white">+1.8%p ~ +2.5%p</strong> 상향 지원 효과가 발생합니다.
+                                </p>
+                            </div>
+                            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-800/50 border border-slate-700/50">
+                                <span class="text-slate-400">영어 등급 방어력</span>
+                                <span id="eng-impact-badge" class="font-bold text-emerald-400">양호 (감점 최소화 대학 매칭)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Interactive Application Portfolio Builder (가/나/다 3장의 카드) -->
+        <section id="portfolio-section" class="glass-card rounded-3xl shadow-sm p-5 sm:p-7 border-2 border-emerald-500/30">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">MY 2027 원서 조합</span>
+                        <span class="text-xs text-slate-500">가·나·다군 각 1개씩 담아 최적의 밸런스를 완성하세요</span>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-navy-900 mt-1">가·나·다군 인생역전 포트폴리오 빌더</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="autoRecommendPortfolio()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow transition">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+                        <span>내 성적 맞춤 3장 자동 조합</span>
+                    </button>
+                    <button onclick="clearPortfolio()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">
+                        초기화
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3 Slots Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+                <!-- Slot 가군 -->
+                <div id="slot-가" class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-4 flex flex-col justify-between min-h-[168px] transition">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold">가군 원서</span>
+                        <span class="text-xs text-slate-400">미선택</span>
+                    </div>
+                    <div class="my-auto text-center py-4">
+                        <p class="text-xs text-slate-500">아래 배치표에서 <strong>가군</strong> 대학을<br>'포트폴리오 담기'로 추가하세요.</p>
+                    </div>
+                </div>
+
+                <!-- Slot 나군 -->
+                <div id="slot-나" class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-4 flex flex-col justify-between min-h-[168px] transition">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">나군 원서</span>
+                        <span class="text-xs text-slate-400">미선택</span>
+                    </div>
+                    <div class="my-auto text-center py-4">
+                        <p class="text-xs text-slate-500">아래 배치표에서 <strong>나군</strong> 대학을<br>'포트폴리오 담기'로 추가하세요.</p>
+                    </div>
+                </div>
+
+                <!-- Slot 다군 -->
+                <div id="slot-다" class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-4 flex flex-col justify-between min-h-[168px] transition">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-navy-950 text-xs font-extrabold">다군 원서</span>
+                        <span class="text-xs text-slate-400">미선택</span>
+                    </div>
+                    <div class="my-auto text-center py-4">
+                        <p class="text-xs text-slate-500">아래 배치표에서 <strong>다군</strong> 대학을<br>'포트폴리오 담기'로 추가하세요.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Consulting Report Bar (Dynamic Feedback on 3 Cards) -->
+            <div id="portfolio-analysis-bar" class="mt-5 p-4 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-clipboard-check text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-emerald-400">실시간 포트폴리오 밸런스 진단</div>
+                        <p id="portfolio-feedback-text" class="text-xs sm:text-sm text-slate-200 mt-0.5">
+                            가·나·다군 원서 3장을 모두 채우면 <strong>상향(역전) - 적정 - 안정</strong> 조합의 합격 시너지 리포트가 생성됩니다.
+                        </p>
+                    </div>
+                </div>
+                <button onclick="openReportModal()" id="view-full-report-btn" class="shrink-0 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 text-xs font-extrabold transition disabled:opacity-40 disabled:cursor-not-allowed">
+                    종합 컨설팅 리포트 보기
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 3: 2027 Admissions Placement Matrix & Filtering -->
+        <section class="space-y-5">
+            <!-- Section Header & Filter Controls -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-extrabold text-emerald-600 uppercase tracking-wider">STEP 02. 2027 정시 실전 배치표</span>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-navy-900 mt-0.5">
+                            가·나·다군 유망 대학·학과 탐색 <span id="filtered-count-badge" class="text-sm font-bold text-slate-500 ml-1">(총 0개 모집단위)</span>
+                        </h2>
+                    </div>
+
+                    <!-- Filters Row -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- Group Tabs (전체 / 가군 / 나군 / 다군) -->
+                        <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200" id="group-filter">
+                            <button onclick="setGroupFilter('ALL')" data-group="ALL" class="group-tab px-3 py-1.5 rounded-lg text-xs font-extrabold bg-navy-900 text-white shadow-sm transition">전체 군</button>
+                            <button onclick="setGroupFilter('가')" data-group="가" class="group-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">가군</button>
+                            <button onclick="setGroupFilter('나')" data-group="나" class="group-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">나군</button>
+                            <button onclick="setGroupFilter('다')" data-group="다" class="group-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">다군</button>
+                        </div>
+
+                        <!-- Strategy Level Filter -->
+                        <select id="level-filter" onchange="renderCards()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 focus:outline-none focus:border-emerald-500">
+                            <option value="ALL">모든 지원권 (상향~안정)</option>
+                            <option value="UP">🔥 상향·인생역전 (합격확률 35~59%)</option>
+                            <option value="FIT">🎯 적정·핵심공략 (합격확률 60~79%)</option>
+                            <option value="SAFE">🛡️ 안정·최후보루 (합격확률 80% 이상)</option>
+                        </select>
+
+                        <!-- Sort Filter -->
+                        <select id="sort-filter" onchange="renderCards()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 focus:outline-none focus:border-emerald-500">
+                            <option value="bonus">환산점수 유리순 (추천)</option>
+                            <option value="cut_desc">배치컷 높은순</option>
+                            <option value="prob_desc">합격확률 높은순</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Search & Quick Tag Filter -->
+                <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+                        <span class="text-xs font-bold text-slate-500 shrink-0 mr-1">테마 필터:</span>
+                        <button onclick="toggleTagFilter('ALL')" data-tag="ALL" class="tag-btn px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shrink-0">전체</button>
+                        <button onclick="toggleTagFilter('군이동')" data-tag="군이동" class="tag-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">⚡ 2027 군이동·신설</button>
+                        <button onclick="toggleTagFilter('무전공')" data-tag="무전공" class="tag-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">🎓 자유전공·무전공</button>
+                        <button onclick="toggleTagFilter('첨단취업')" data-tag="첨단취업" class="tag-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">🚀 AI·반도체·바이오</button>
+                        <button onclick="toggleTagFilter('영어유리')" data-tag="영어유리" class="tag-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">🛡️ 영어 2~3등급 방어</button>
+                    </div>
+                    <div class="relative sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="search-input" oninput="renderCards()" placeholder="대학명 또는 학과명 검색..." class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:outline-none focus:bg-white focus:border-emerald-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div id="university-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 py-8 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div>
+                <p class="font-bold text-slate-200">2027학년도 정시 인생역전 입시 컨설팅 대시보드</p>
+                <p class="mt-1">본 시뮬레이터는 2027학년도 대학별 입학전형 시행계획 및 75~95 백분위 구간의 영역별 가중치·군 이동 변수를 기반으로 설계된 전략 도구입니다.</p>
+            </div>
+            <div class="text-right shrink-0">
+                <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-400 font-semibold">
+                    실제 원서접수 전 최종 모집요강 이월인원 확인 필수
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: Weighting & English Penalty Analysis Modal -->
+    <div id="strategy-modal" class="fixed inset-0 z-50 hidden bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200">
+            <div class="p-5 sm:p-6 bg-navy-900 text-white flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-bold text-amber-400">2027 정시 역전 핵심 데이터</span>
+                    <h3 class="text-lg sm:text-xl font-extrabold mt-0.5">성적 패턴별 환산점수 급상승 & 영어 감점 방어 대학</h3>
+                </div>
+                <button onclick="closeModal('strategy-modal')" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-6 text-sm">
+                <!-- Highlight Box based on current user score -->
+                <div id="modal-user-highlight" class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-navy-900">
+                    <!-- Dynamic content -->
+                </div>
+
+                <!-- 3 Columns of Advantage -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="font-extrabold text-indigo-700 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-calculator"></i> 수학 강점자 급상승 대학
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-700">
+                            <li><strong>한양대(자연):</strong> 수학 40% 반영, 탐구 25%로 수학 고득점자 절대 유리</li>
+                            <li><strong>숭실대(AI·지능전자):</strong> 수학 35~40% 반영, 국어/탐구 1과목 약점 상쇄</li>
+                            <li><strong>건국대(자연):</strong> 수학 35~40% + 탐구 25~30% 구조로 이과형 최적</li>
+                            <li><strong>국민대(자동차·AI):</strong> 수학 35% 반영, 백분위 환산 시 3등급대 탐구 방어</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="font-extrabold text-emerald-700 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-book-open"></i> 국어·탐구 강점자 급상승
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-700">
+                            <li><strong>동국대(인문·경찰행정):</strong> 국어 35% 반영으로 수학 3등급 수험생 구제</li>
+                            <li><strong>한국외대(자유전공·어문):</strong> 국어 35% + 탐구 25%, 수학 비중 25~30%</li>
+                            <li><strong>가톨릭대(바이오·AI의공):</strong> 탐구 상위 1과목 반영 전형/비중 활용 시 컷 돌파</li>
+                            <li><strong>인하대(인문·국제통상):</strong> 국어 35% 반영으로 인문계 국어 강점자 유리</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="font-extrabold text-amber-600 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-shield-halved"></i> 영어 2~3등급 감점 최소화
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-700">
+                            <li><strong>한양대:</strong> 1등급 100점, 2등급 98점(-2점), 3등급 94점(-6점)으로 감점폭 매우 작음</li>
+                            <li><strong>건국대:</strong> 1등급 200점, 2등급 196점(자연)/194점(인문)으로 2등급 불이익 미미</li>
+                            <li><strong>국민대·세종대:</strong> 2등급 감점이 2~3점 수준으로 국·수 1문제(2점)로 즉시 역전 가능</li>
+                            <li><strong>가톨릭대:</strong> 영어 반영비율 낮고 등급 간 격차가 완만해 3등급도 실질 영향 적음</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Full Consulting Report Modal -->
+    <div id="report-modal" class="fixed inset-0 z-50 hidden bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200">
+            <div class="p-5 sm:p-6 gradient-navy text-white flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-bold text-emerald-400">2027 정시 최종 지원 전략서</span>
+                    <h3 class="text-lg sm:text-xl font-extrabold mt-0.5">가·나·다군 원서 3장 종합 컨설팅 리포트</h3>
+                </div>
+                <button onclick="closeModal('report-modal')" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="report-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-5">
+                <!-- Populated dynamically -->
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+                <button onclick="copyReportText()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center gap-2 transition">
+                    <i class="fa-regular fa-copy"></i> 리포트 텍스트 복사
+                </button>
+                <button onclick="closeModal('report-modal')" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
+                    닫기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. 2027학년도 정시 배치표 데이터셋 (백분위 77~95 구간, 가·나·다군 핵심 모집단위)
+        // =========================================================================
+        const ADMISSIONS_DATA = [
+            // --- 자연계열 (Natural Sciences) ---
+            {
+                id: 'hyu_mech',
+                group: '가',
+                track: 'natural',
+                univ: '한양대학교',
+                dept: '기계공학부 / 에너지공학과',
+                cut: 93.8,
+                weights: { kor: 0.25, math: 0.40, inq: 0.35 },
+                engPenalty: { 1: 0, 2: -0.4, 3: -1.2, 4: -2.5 },
+                weightText: '국25 · 수40 · 탐35 (영어 감점 극소)',
+                reversePoint: '수학 40% 초고비중 및 영어 2등급 감점 미미! 수학 1등급대(95+) 수험생이 국어·탐구 2~3등급을 딛고 인서울 최상위 공대 진입하는 대표 역전 코스.',
+                tags: ['첨단취업', '영어유리'],
+                employment: '대기업 취업률 최상위 · 반듯한 공대 간판'
+            },
+            {
+                id: 'hyu_bio',
+                group: '나',
+                track: 'natural',
+                univ: '한양대학교',
+                dept: '생명과학과 / 융합전자(일부)',
+                cut: 93.2,
+                weights: { kor: 0.25, math: 0.40, inq: 0.35 },
+                engPenalty: { 1: 0, 2: -0.4, 3: -1.2, 4: -2.5 },
+                weightText: '국25 · 수40 · 탐35 (과탐 가산)',
+                reversePoint: '나군 의약학·SKY 하향 지원자의 이동으로 추가합격(충원율)이 꾸준히 발생하는 구간. 수학 백분위 우위 시 환산점수 급상승.',
+                tags: ['첨단취업', '영어유리'],
+                employment: '바이오·반도체 연구직 및 대학원 진학 강세'
+            },
+            {
+                id: 'ku_ee_cs',
+                group: '가',
+                track: 'natural',
+                univ: '건국대학교',
+                dept: '전기전자공학부 / 컴퓨터공학부',
+                cut: 91.2,
+                weights: { kor: 0.25, math: 0.40, inq: 0.35 },
+                engPenalty: { 1: 0, 2: -0.5, 3: -1.5, 4: -3.0 },
+                weightText: '국25 · 수40 · 탐35 (2027 가군 이동)',
+                reversePoint: '2027학년도 나군에서 가군으로 전격 이동! 기존 입결 잣대가 흔들리며 가군 상위권 분산 효과를 노릴 수 있는 핵심 승부처.',
+                tags: ['군이동', '첨단취업', '영어유리'],
+                employment: '삼성·SK하이닉스 등 IT·반도체 취업 최강'
+            },
+            {
+                id: 'ku_mech_bio',
+                group: '나',
+                track: 'natural',
+                univ: '건국대학교',
+                dept: '기계로봇자동차공학부 / 첨단바이오공학부',
+                cut: 89.6,
+                weights: { kor: 0.25, math: 0.35, inq: 0.40 },
+                engPenalty: { 1: 0, 2: -0.5, 3: -1.5, 4: -3.0 },
+                weightText: '국25 · 수35 · 탐40 (탐구 고비중)',
+                reversePoint: '전기전자·컴공의 가군 이동으로 나군 자연계 컷이 연쇄 조정되는 수혜 학과. 탐구 백분위가 높다면 평백 88대에서도 역전 가능.',
+                tags: ['군이동', '첨단취업', '영어유리'],
+                employment: '미래모빌리티·첨단바이오 국책 및 대기업 연계'
+            },
+            {
+                id: 'dgu_chem_medai',
+                group: '가',
+                track: 'natural',
+                univ: '동국대학교',
+                dept: '화공생물공학과 / 의료인공지능공학과',
+                cut: 89.8,
+                weights: { kor: 0.25, math: 0.35, inq: 0.40 },
+                engPenalty: { 1: 0, 2: -0.7, 3: -1.8, 4: -3.5 },
+                weightText: '국25 · 수35 · 탐40',
+                reversePoint: '의료AI 등 첨단 융합 신설·개편 학과는 수험생 지원 심리 분산으로 예년 대비 1~1.5%p 낮은 컷이 형성되는 틈새 공략지.',
+                tags: ['첨단취업'],
+                employment: '이차전지·바이오·헬스케어 AI 유망 분야'
+            },
+            {
+                id: 'dgu_biomed',
+                group: '나',
+                track: 'natural',
+                univ: '동국대학교',
+                dept: '의생명공학과 / 에너지신소재공학과',
+                cut: 89.0,
+                weights: { kor: 0.25, math: 0.35, inq: 0.40 },
+                engPenalty: { 1: 0, 2: -0.7, 3: -1.8, 4: -3.5 },
+                weightText: '국25 · 수35 · 탐40',
+                reversePoint: '나군 중상위권 공대 중 충원율이 높고, 국어 비중이 25%로 낮아 국어 3등급대 이과생이 설욕하기 좋은 구조.',
+                tags: ['첨단취업'],
+                employment: '제약·바이오 및 신소재 R&D 진출'
+            },
+            {
+                id: 'ssu_ai_ee',
+                group: '가',
+                track: 'natural',
+                univ: '숭실대학교',
+                dept: '지능형반도체·전자정보공학부 / AI융합학부',
+                cut: 87.5,
+                weights: { kor: 0.20, math: 0.40, inq: 0.40 },
+                engPenalty: { 1: 0, 2: -0.6, 3: -1.6, 4: -3.2 },
+                weightText: '국20 · 수40 · 탐40 (국어 20% 초저비중)',
+                reversePoint: '국어 반영비율이 단 20%! 국어 3~4등급이라도 수학과 탐구가 2등급대라면 환산점수가 폭발적으로 상승하는 이과 역전 성지.',
+                tags: ['첨단취업', '영어유리'],
+                employment: 'IT·반도체·소프트웨어 전통의 강호'
+            },
+            {
+                id: 'sju_semi_soft',
+                group: '나',
+                track: 'natural',
+                univ: '세종대학교',
+                dept: '반도체시스템공학과 / 창의소프트학부',
+                cut: 87.2,
+                weights: { kor: 0.20, math: 0.35, inq: 0.45 },
+                engPenalty: { 1: 0, 2: -0.6, 3: -1.5, 4: -3.0 },
+                weightText: '국20 · 수35 · 탐45 (탐구·수학 극대화)',
+                reversePoint: '국어 20% + 탐구 45%의 파격 반영비! 과학탐구 백분위가 90 이상인 수험생에게 서울권 인서울 공대 합격증을 안겨주는 히든카드.',
+                tags: ['첨단취업', '영어유리'],
+                employment: '반도체 설계·SW 개발 기업 산학협력 우수'
+            },
+            {
+                id: 'inha_aero_ee',
+                group: '가',
+                track: 'natural',
+                univ: '인하대학교',
+                dept: '항공우주공학과 / 전기전자공학부',
+                cut: 87.8,
+                weights: { kor: 0.20, math: 0.40, inq: 0.40 },
+                engPenalty: { 1: 0, 2: -0.7, 3: -1.8, 4: -3.5 },
+                weightText: '국20 · 수40 · 탐40',
+                reversePoint: '전통 공대 명문으로 대기업 취업 아웃풋이 건동홍 라인에 필적하며, 수학 40% 반영으로 이과형 성적에 매우 유리.',
+                tags: ['첨단취업'],
+                employment: '항공·방산·반도체 대기업 취업률 최상위권'
+            },
+            {
+                id: 'inha_bio_ds',
+                group: '다',
+                track: 'natural',
+                univ: '인하대학교',
+                dept: '첨단바이오의약학과 / 데이터사이언스학과',
+                cut: 86.5,
+                weights: { kor: 0.20, math: 0.35, inq: 0.45 },
+                engPenalty: { 1: 0, 2: -0.7, 3: -1.8, 4: -3.5 },
+                weightText: '국20 · 수35 · 탐45 (다군 충원율 폭발)',
+                reversePoint: '다군 특성상 가·나군 합격자들의 이탈로 매년 200~300%대 추가합격이 발생! 평백 84~85대에서도 최종 추합 역전 빈번.',
+                tags: ['첨단취업', '군이동'],
+                employment: '송도 바이오클러스터(삼성바이오·셀트리온) 인접'
+            },
+            {
+                id: 'kmu_auto_ai',
+                group: '다',
+                track: 'natural',
+                univ: '국민대학교',
+                dept: '자동차공학과 / AI빅데이터융합경영(자연)',
+                cut: 86.2,
+                weights: { kor: 0.20, math: 0.35, inq: 0.45 },
+                engPenalty: { 1: 0, 2: -0.5, 3: -1.4, 4: -3.0 },
+                weightText: '국20 · 수35 · 탐45 (2027 다군 선발 확대)',
+                reversePoint: '2027학년도 다군 모집 확대의 핵심 축! 서울권 공대 중 다군에서 가장 안정적이면서도 높은 미래가치를 확보할 수 있는 카드.',
+                tags: ['군이동', '첨단취업', '영어유리'],
+                employment: '현대차그룹 등 모빌리티·AI 분야 독보적 입지'
+            },
+            {
+                id: 'cuk_bio_ai',
+                group: '다',
+                track: 'natural',
+                univ: '가톨릭대학교',
+                dept: '바이오로직스공학부 / AI의공학과',
+                cut: 83.0,
+                weights: { kor: 0.25, math: 0.35, inq: 0.40 },
+                engPenalty: { 1: 0, 2: -0.5, 3: -1.2, 4: -2.5 },
+                weightText: '국25 · 수35 · 탐40 (탐구 1과목 반영 활용)',
+                reversePoint: '백분위 80~84 구간 3등급대 수험생의 구원투수! 다군 충원율이 높고 의생명·바이오 특성화 및 가톨릭 의료원 인프라 보유.',
+                tags: ['첨단취업', '영어유리'],
+                employment: '바이오의약품 생산·품질 및 의료기기 산업 강세'
+            },
+
+            // --- 인문계열 (Humanities) ---
+            {
+                id: 'yonsei_hum',
+                group: '가',
+                track: 'humanities',
+                univ: '연세대학교',
+                dept: '문화인류학과 / 심리학과(일부)',
+                cut: 92.5,
+                weights: { kor: 0.35, math: 0.35, inq: 0.30 },
+                engPenalty: { 1: 0, 2: -1.2, 3: -2.8, 4: -5.0 },
+                weightText: '국35 · 수35 · 탐30 (소수정예 틈새)',
+                reversePoint: '소수 정예 학과 특성상 눈치작전으로 91~92%대 꼬리가 종종 뚫리는 SKY 최상단 상향 승부처 (영어 1~2등급 필수).',
+                tags: ['군이동'],
+                employment: 'SKY 학벌 프리미엄 · 컨설팅/미디어/대학원'
+            },
+            {
+                id: 'skku_gecon',
+                group: '다',
+                track: 'humanities',
+                univ: '성균관대학교',
+                dept: '글로벌경제학과 / 자유전공계열(다군)',
+                cut: 94.0,
+                weights: { kor: 0.35, math: 0.35, inq: 0.30 },
+                engPenalty: { 1: 0, 2: -0.8, 3: -2.0, 4: -4.0 },
+                weightText: '국35 · 수35 · 탐30 (2027 다군 변수)',
+                reversePoint: '2027학년도 성균관대 다군 신설·확대 기조로 다군 최상위권 표본이 분산되면서 추가합격 회전율이 극대화되는 초강력 상향 카드.',
+                tags: ['군이동', '무전공'],
+                employment: '금융권·대기업·로스쿨 진학 최상위권'
+            },
+            {
+                id: 'hyu_tour_soc',
+                group: '가',
+                track: 'humanities',
+                univ: '한양대학교',
+                dept: '관광학부 / 사회학과 / 영어영문학과',
+                cut: 92.8,
+                weights: { kor: 0.35, math: 0.35, inq: 0.30 },
+                engPenalty: { 1: 0, 2: -0.4, 3: -1.2, 4: -2.5 },
+                weightText: '국35 · 수35 · 탐30 (영어 감점 최소)',
+                reversePoint: '영어 2등급 감점이 단 0.4%p 수준! 영어 2~3등급이지만 국어·수학 백분위가 93~94대인 인문계 수험생이 서성한에 안착하는 지름길.',
+                tags: ['영어유리'],
+                employment: '한양대 종합 취업률 및 동문 네트워크'
+            },
+            {
+                id: 'khu_trade_bigdata',
+                group: '나',
+                track: 'humanities',
+                univ: '경희대학교',
+                dept: '무역학과 / 빅데이터응용학과',
+                cut: 91.2,
+                weights: { kor: 0.35, math: 0.35, inq: 0.30 },
+                engPenalty: { 1: 0, 2: -0.8, 3: -2.0, 4: -4.0 },
+                weightText: '국35 · 수35 · 탐30',
+                reversePoint: '상경·데이터 융합 학과임에도 나군 중경외시 라인에서 90~91%대 컷을 형성해 가성비와 취업 경쟁력을 동시에 잡는 핵심 선택.',
+                tags: ['첨단취업'],
+                employment: '무역·금융·데이터분석 직무 취업 강세'
+            },
+            {
+                id: 'ku_re_stat',
+                group: '나',
+                track: 'humanities',
+                univ: '건국대학교',
+                dept: '부동산학과 / 응용통계학과 / 정치외교학과',
+                cut: 90.0,
+                weights: { kor: 0.35, math: 0.35, inq: 0.30 },
+                engPenalty: { 1: 0, 2: -0.6, 3: -1.6, 4: -3.2 },
+                weightText: '국35 · 수35 · 탐30 (영어 2등급 유리)',
+                reversePoint: '건국대 부동산·응용통계는 금융·자산운용 업계에서 중경외시급 대우를 받는 알짜 학과. 89%대에서도 추합 역전 빈번.',
+                tags: ['첨단취업', '영어유리'],
+                employment: '부동산금융·리츠·데이터통계 분야 독보적'
+            },
+            {
+                id: 'dgu_police_ai',
+                group: '나',
+                track: 'humanities',
+                univ: '동국대학교',
+                dept: '경찰행정학부(나군 이동) / 컴퓨터·AI학부(인문)',
+                cut: 89.2,
+                weights: { kor: 0.35, math: 0.30, inq: 0.35 },
+                engPenalty: { 1: 0, 2: -0.7, 3: -1.8, 4: -3.5 },
+                weightText: '국35 · 수30 · 탐35 (2027 나군 이동)',
+                reversePoint: '간판학과인 경찰행정학부가 2027학년도 나군으로 이동! 경희대·건국대와 맞붙으면서 나군 분산 효과로 의외의 컷 하락 가능성 농후.',
+                tags: ['군이동', '첨단취업'],
+                employment: '공공기관·법조·IT기획 등 폭넓은 진로'
+            },
+            {
+                id: 'hufs_free_songdo',
+                group: '다',
+                track: 'humanities',
+                univ: '한국외국어대학교',
+                dept: '자유전공학부 / 글로벌바이오&비즈니스(다군)',
+                cut: 86.5,
+                weights: { kor: 0.35, math: 0.30, inq: 0.35 },
+                engPenalty: { 1: 0, 2: -0.7, 3: -1.7, 4: -3.4 },
+                weightText: '국35 · 수30 · 탐35 (다군 신설·확대)',
+                reversePoint: '외대 다군 신설 및 무전공 확대는 백분위 85~87 수험생에게 서울 주요 대학 간판을 안겨주는 최대 규모의 틈새 시장!',
+                tags: ['군이동', '무전공'],
+                employment: '글로벌 기업·해외영업·외교/통상 강점'
+            },
+            {
+                id: 'kmu_biz_free',
+                group: '다',
+                track: 'humanities',
+                univ: '국민대학교',
+                dept: '경영학부 / 인문기술융합학부(다군)',
+                cut: 85.2,
+                weights: { kor: 0.35, math: 0.30, inq: 0.35 },
+                engPenalty: { 1: 0, 2: -0.5, 3: -1.4, 4: -3.0 },
+                weightText: '국35 · 수30 · 탐35 (다군 대폭 확대)',
+                reversePoint: '2027 다군 선발 인원 확대로 충원율이 급상승! 수학이 다소 약하더라도(3등급) 국어·탐구 2등급이면 충분히 합격권.',
+                tags: ['군이동', '무전공', '영어유리'],
+                employment: '대기업 경영지원·마케팅·IT서비스 기획'
+            },
+            {
+                id: 'inha_admin_trade',
+                group: '다',
+                track: 'humanities',
+                univ: '인하대학교',
+                dept: '행정학과 / 국제통상학과 / 자유전공(인문)',
+                cut: 84.8,
+                weights: { kor: 0.35, math: 0.30, inq: 0.35 },
+                engPenalty: { 1: 0, 2: -0.7, 3: -1.8, 4: -3.5 },
+                weightText: '국35 · 수30 · 탐35 (다군 안정·적정)',
+                reversePoint: '백분위 83~85 구간에서 다군 최후의 보루이자 높은 취업률을 보장하는 알짜 카드. 물류·통상 분야 대기업 선호도 우수.',
+                tags: ['무전공'],
+                employment: '해운·물류·무역 및 공기업 취업 강세'
+            },
+
+            // --- 통합·무전공 (Integrated / Free Major) ---
+            {
+                id: 'skku_free_da',
+                group: '다',
+                track: 'free',
+                univ: '성균관대학교',
+                dept: '자유전공계열 / 인공지능학과(다군 신설)',
+                cut: 94.2,
+                weights: { kor: 0.35, math: 0.40, inq: 0.25 },
+                engPenalty: { 1: 0, 2: -0.8, 3: -2.0, 4: -4.0 },
+                weightText: '국35 · 수40 · 탐25 (2027 다군 신설)',
+                reversePoint: '2027학년도 성균관대 다군 AI학과 신설 및 모집확대로 인해 최초컷 대비 최종 추합컷이 크게 내려가는 다군 역전의 정점!',
+                tags: ['군이동', '무전공', '첨단취업'],
+                employment: '입학 후 전공 선택권 보장 · 최상위 취업'
+            },
+            {
+                id: 'khu_free_na',
+                group: '나',
+                track: 'free',
+                univ: '경희대학교',
+                dept: '자유전공학부 (인문·자연 통합선발)',
+                cut: 91.5,
+                weights: { kor: 0.30, math: 0.40, inq: 0.30 },
+                engPenalty: { 1: 0, 2: -0.8, 3: -2.0, 4: -4.0 },
+                weightText: '국30 · 수40 · 탐30 (전공자율선택)',
+                reversePoint: '학과 제한 없이 경희대 내 희망 전공을 선택할 수 있는 무전공 트랙. 수학 우수자의 통합 지원 유입으로 나군 핵심 전략 카드.',
+                tags: ['무전공'],
+                employment: '복수전공·융합트랙 자유 설계 가능'
+            },
+            {
+                id: 'ku_free_da',
+                group: '다',
+                track: 'free',
+                univ: '건국대학교',
+                dept: 'KU자유전공학부 (2027 다군 재편)',
+                cut: 90.4,
+                weights: { kor: 0.30, math: 0.40, inq: 0.30 },
+                engPenalty: { 1: 0, 2: -0.5, 3: -1.5, 4: -3.0 },
+                weightText: '국30 · 수40 · 탐30 (2027 다군 재편)',
+                reversePoint: '2027학년도 건국대 다군 자유전공 모집구조 재편으로 다군 상위권 학생들의 이동 통로가 되면서 추가합격 대량 발생 예상.',
+                tags: ['군이동', '무전공', '영어유리'],
+                employment: '상경·공학 등 인기 학과 자유 진입'
+            },
+            {
+                id: 'dgu_free_ga',
+                group: '가',
+                track: 'free',
+                univ: '동국대학교',
+                dept: '열린전공학부 (가군 무전공 통합)',
+                cut: 89.3,
+                weights: { kor: 0.30, math: 0.35, inq: 0.35 },
+                engPenalty: { 1: 0, 2: -0.7, 3: -1.8, 4: -3.5 },
+                weightText: '국30 · 수35 · 탐35',
+                reversePoint: '가군에서 건국대 전기전자·컴공 이동과 맞물려 모집인원이 큰 무전공 학부 특성상 88%대 수험생의 소신 상향 적중률이 높음.',
+                tags: ['무전공'],
+                employment: '1학년 탐색 후 100% 자율 전공 배정'
+            },
+            {
+                id: 'dsu_free_da',
+                group: '다',
+                track: 'free',
+                univ: '덕성여자대학교',
+                dept: '자유전공학부 / 가상현실융합·데이터사이언스',
+                cut: 79.5,
+                weights: { kor: 0.30, math: 0.35, inq: 0.35 },
+                engPenalty: { 1: 0, 2: -0.5, 3: -1.2, 4: -2.5 },
+                weightText: '국30 · 수35 · 탐35 (2027 다군 확대)',
+                reversePoint: '백분위 77~81 구간(3등급 초중반) 여학생이 인서울 4년제 타이틀과 유망 전공 선택권을 동시에 거머쥘 수 있는 다군 대표 틈새 대학!',
+                tags: ['군이동', '무전공', '영어유리'],
+                employment: '인서울 4년제 · IT/약학/바이오 연계 우수'
+            },
+            {
+                id: 'cuk_free_na',
+                group: '나',
+                track: 'free',
+                univ: '가톨릭대학교',
+                dept: '자유전공학부 (인문·자연 통합)',
+                cut: 81.8,
+                weights: { kor: 0.30, math: 0.35, inq: 0.35 },
+                engPenalty: { 1: 0, 2: -0.5, 3: -1.2, 4: -2.5 },
+                weightText: '국30 · 수35 · 탐35 (80점대 초반 역전)',
+                reversePoint: '백분위 80~83 구간에서 나군 안정·적정 카드로 완벽! 입학 후 AI·데이터·바이오·경영 등 핵심 학과로 진입 가능.',
+                tags: ['무전공', '영어유리'],
+                employment: '수도권 4년제 탄탄한 재단 및 높은 유지취업률'
+            }
+        ];
+
+        // =========================================================================
+        // 2. Application State
+        // =========================================================================
+        const state = {
+            track: 'natural',      // 'natural' | 'humanities' | 'free'
+            kor: 89,
+            math: 92,
+            inq: 84,
+            eng: 2,
+            groupFilter: 'ALL',    // 'ALL' | '가' | '나' | '다'
+            tagFilter: 'ALL',
+            portfolio: {
+                '가': null,
+                '나': null,
+                '다': null
+            }
+        };
+
+        let radarChart = null;
+
+        // =========================================================================
+        // 3. Score Calculation & Pattern Diagnosis Engine
+        // =========================================================================
+        function getGradeFromPercentile(p) {
+            if (p >= 96) return '1등급';
+            if (p >= 89) return '2등급';
+            if (p >= 77) return '3등급';
+            if (p >= 60) return '4등급';
+            return '5등급 이하';
+        }
+
+        function analyzeStudentProfile() {
+            const avg = (state.kor + state.math + state.inq) / 3;
+            const diffs = [
+                { key: 'kor', label: '국어', val: state.kor - avg },
+                { key: 'math', label: '수학', val: state.math - avg },
+                { key: 'inq', label: '탐구', val: state.inq - avg }
+            ].sort((a, b) => b.val - a.val);
+
+            let patternTitle = '';
+            let patternDesc = '';
+            let dominant = 'balanced';
+
+            if (diffs[0].val >= 2.5) {
+                dominant = diffs[0].key;
+                if (dominant === 'math') {
+                    patternTitle = '수학 집중 강점형 (이공·상경 역전 최적)';
+                    patternDesc = `수학 반영비율 35~40% 대학 지원 시 단순 평백(${avg.toFixed(1)}) 대비 <strong class="text-white">+1.6%p ~ +2.6%p</strong> 상향 지원 효과가 발생합니다.`;
+                } else if (dominant === 'kor') {
+                    patternTitle = '국어 집중 강점형 (인문·어문·법정 유리)';
+                    patternDesc = `국어 35% 반영 인문계 모집단위 지원 시 수학 약점을 상쇄하고 <strong class="text-white">+1.4%p ~ +2.2%p</strong> 환산점수 점프가 가능합니다.`;
+                } else {
+                    patternTitle = '탐구 집중 강점형 (과탐/사탐 고비중 공략)';
+                    patternDesc = `탐구 40~45% 반영 대학(세종대·인하대·국민대 등) 선택 시 평백 대비 <strong class="text-white">+1.8%p ~ +2.8%p</strong> 극적인 역전이 가능합니다.`;
+                }
+            } else {
+                patternTitle = '전 영역 균형형 (군 이동·다군 충원 공략)';
+                patternDesc = `특정 과목 펑크가 없어 <strong>신설 무전공·군 이동 모집단위</strong>의 높은 충원율(추가합격)을 노리는 전략이 가장 유효합니다.`;
+            }
+
+            // English impact summary
+            let engText = '';
+            let engColor = 'text-emerald-400';
+            if (state.eng === 1) {
+                engText = '최상 (모든 대학 감점 없음 · 상향 적극 권장)';
+            } else if (state.eng === 2) {
+                engText = '양호 (한양·건국·국민 등 감점 극소 대학 유리)';
+            } else if (state.eng === 3) {
+                engText = '주의 (영어 감점 적은 대학 선택 시 2%p 방어)';
+                engColor = 'text-amber-400';
+            } else {
+                engText = '경고 (영어 반영비율 낮은 대학 필수 필터링)';
+                engColor = 'text-rose-400';
+            }
+
+            return { avg, dominant, patternTitle, patternDesc, engText, engColor };
+        }
+
+        // Calculate converted score & probability for a specific university item
+        function evaluateUniversity(item) {
+            const rawAvg = (state.kor + state.math + state.inq) / 3;
+            // Weighted percentile based on university's reflection ratio
+            const weightedPercentile = (state.kor * item.weights.kor) + (state.math * item.weights.math) + (state.inq * item.weights.inq);
+            // Apply English penalty (in percentile equivalent points)
+            const penalty = item.engPenalty[state.eng] || -4.5;
+            const effectiveScore = weightedPercentile + penalty;
+
+            // Bonus gained from weighting compared to raw average (excluding English penalty for pure ratio gain)
+            const ratioBonus = weightedPercentile - rawAvg;
+
+            // Difference against 2027 cut
+            const gap = effectiveScore - item.cut;
+
+            // Probability calculation (sigmoid-like realistic admissions curve)
+            // gap = 0 => ~62%, gap = +1.5 => ~82%, gap = -1.5 => ~42%, gap = -3.0 => ~22%
+            let prob = Math.round(62 + gap * 13.5);
+            // Slight boost for '다' group or '군이동' due to higher turnover
+            if (item.group === '다') prob += 3;
+            if (item.tags.includes('군이동')) prob += 2;
+            prob = Math.max(8, Math.min(98, prob));
+
+            let level = 'UP';
+            let levelLabel = '소신·인생역전';
+            let levelBadgeClass = 'bg-rose-100 text-rose-700 border-rose-200';
+
+            if (prob >= 80) {
+                level = 'SAFE';
+                levelLabel = '안정·최후보루';
+                levelBadgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+            } else if (prob >= 60) {
+                level = 'FIT';
+                levelLabel = '적정·핵심공략';
+                levelBadgeClass = 'bg-sky-100 text-sky-800 border-sky-200';
+            } else if (prob >= 35) {
+                level = 'UP';
+                levelLabel = '상향·역전노림';
+                levelBadgeClass = 'bg-amber-100 text-amber-800 border-amber-200';
+            } else {
+                level = 'HIGH_RISK';
+                levelLabel = '초상향·스나이핑';
+                levelBadgeClass = 'bg-slate-200 text-slate-700 border-slate-300';
+            }
+
+            return {
+                rawAvg,
+                weightedPercentile,
+                effectiveScore,
+                ratioBonus,
+                gap,
+                prob,
+                level,
+                levelLabel,
+                levelBadgeClass
+            };
+        }
+
+        // =========================================================================
+        // 4. UI Rendering & Chart Updates
+        // =========================================================================
+        function initRadarChart() {
+            const ctx = document.getElementById('scoreRadarChart').getContext('2d');
+            radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['국어', '수학', '탐구', '영어방어'],
+                    datasets: [{
+                        label: '내 영역별 경쟁력',
+                        data: [state.kor, state.math, state.inq, 92],
+                        backgroundColor: 'rgba(16, 185, 129, 0.25)',
+                        borderColor: '#10B981',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#FBBF24',
+                        pointBorderColor: '#fff',
+                        pointRadius: 3.5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        r: {
+                            min: 65,
+                            max: 100,
+                            ticks: { display: false, stepSize: 10 },
+                            grid: { color: 'rgba(255, 255, 255, 0.15)' },
+                            angleLines: { color: 'rgba(255, 255, 255, 0.15)' },
+                            pointLabels: {
+                                color: '#CBD5E1',
+                                font: { size: 11, weight: 'bold', family: 'Pretendard' }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateDashboard() {
+            // Update badges & average display
+            document.getElementById('kor-grade-badge').textContent = getGradeFromPercentile(state.kor);
+            document.getElementById('math-grade-badge').textContent = getGradeFromPercentile(state.math);
+            document.getElementById('inq-grade-badge').textContent = getGradeFromPercentile(state.inq);
+
+            const profile = analyzeStudentProfile();
+            document.getElementById('avg-percentile-display').textContent = profile.avg.toFixed(2);
+            document.getElementById('pattern-title').textContent = profile.patternTitle;
+            document.getElementById('pattern-desc').innerHTML = profile.patternDesc;
+
+            const engBadge = document.getElementById('eng-impact-badge');
+            engBadge.textContent = profile.engText;
+            engBadge.className = `font-bold ${profile.engColor}`;
+
+            // Update Radar Chart
+            const engScoreMap = { 1: 98, 2: 91, 3: 82, 4: 72 };
+            if (radarChart) {
+                radarChart.data.datasets[0].data = [state.kor, state.math, state.inq, engScoreMap[state.eng]];
+                radarChart.update();
+            }
+
+            // Re-render portfolio & university cards
+            renderPortfolioSlots();
+            renderCards();
+        }
+
+        function renderCards() {
+            const grid = document.getElementById('university-grid');
+            const levelFilter = document.getElementById('level-filter').value;
+            const sortFilter = document.getElementById('sort-filter').value;
+            const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+
+            // Filter dataset
+            let list = ADMISSIONS_DATA.filter(item => {
+                // Track filter (allow 'free' items to also show lightly or strictly match track)
+                if (state.track !== 'free') {
+                    if (item.track !== state.track && item.track !== 'free') return false;
+                } else {
+                    if (item.track !== 'free') return false;
+                }
+
+                // Group filter
+                if (state.groupFilter !== 'ALL' && item.group !== state.groupFilter) return false;
+
+                // Tag filter
+                if (state.tagFilter !== 'ALL' && !item.tags.includes(state.tagFilter)) return false;
+
+                // Search query
+                if (searchQuery && !item.univ.toLowerCase().includes(searchQuery) && !item.dept.toLowerCase().includes(searchQuery)) {
+                    return false;
+                }
+
+                return true;
+            }).map(item => ({
+                ...item,
+                eval: evaluateUniversity(item)
+            }));
+
+            // Level filter after evaluation
+            if (levelFilter !== 'ALL') {
+                list = list.filter(item => {
+                    if (levelFilter === 'UP') return item.eval.level === 'UP' || item.eval.level === 'HIGH_RISK';
+                    return item.eval.level === levelFilter;
+                });
+            }
+
+            // Sort
+            list.sort((a, b) => {
+                if (sortFilter === 'bonus') return b.eval.ratioBonus - a.eval.ratioBonus;
+                if (sortFilter === 'cut_desc') return b.cut - a.cut;
+                if (sortFilter === 'prob_desc') return b.eval.prob - a.eval.prob;
+                return 0;
+            });
+
+            document.getElementById('filtered-count-badge').textContent = `(총 ${list.length}개 모집단위)`;
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-slate-200">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
+                            <i class="fa-solid fa-filter-circle-xmark"></i>
+                        </div>
+                        <h3 class="font-extrabold text-navy-900">조건에 일치하는 모집단위가 없습니다</h3>
+                        <p class="text-xs text-slate-500 mt-1">군 필터나 지원권 필터를 '전체'로 변경하여 더 많은 인생역전 학과를 확인해보세요.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = list.map(item => {
+                const ev = item.eval;
+                const isSelected = state.portfolio[item.group]?.id === item.id;
+                const groupColor = item.group === '가' ? 'bg-indigo-600 text-white' :
+                                   item.group === '나' ? 'bg-emerald-600 text-white' :
+                                   'bg-amber-400 text-navy-950';
+
+                const bonusSign = ev.ratioBonus >= 0 ? '+' : '';
+                const bonusColor = ev.ratioBonus >= 0.5 ? 'text-emerald-600 bg-emerald-50 border-emerald-200' :
+                                   ev.ratioBonus < -0.5 ? 'text-rose-600 bg-rose-50 border-rose-200' :
+                                   'text-slate-600 bg-slate-100 border-slate-200';
+
+                const barColor = ev.prob >= 80 ? 'bg-emerald-500' :
+                                 ev.prob >= 60 ? 'bg-sky-500' :
+                                 ev.prob >= 35 ? 'bg-amber-500' : 'bg-rose-500';
+
+                return `
+                    <article class="glass-card rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between border ${isSelected ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-slate-200'}">
+                        <div>
+                            <!-- Top Badges -->
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-black ${groupColor}">${item.group}군</span>
+                                    <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold border ${ev.levelBadgeClass}">${ev.levelLabel}</span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold border ${bonusColor}">
+                                    반영비 유불리 ${bonusSign}${ev.ratioBonus.toFixed(2)}%p
+                                </span>
+                            </div>
+
+                            <!-- University & Department -->
+                            <div class="mb-3">
+                                <div class="text-xs font-bold text-slate-500">${item.univ}</div>
+                                <h3 class="text-base font-extrabold text-navy-900 leading-snug mt-0.5">${item.dept}</h3>
+                            </div>
+
+                            <!-- Cut vs My Effective Score Box -->
+                            <div class="grid grid-cols-2 gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200/80 mb-3">
+                                <div>
+                                    <span class="text-[11px] text-slate-500 block">2027 예상 배치컷</span>
+                                    <span class="text-sm font-black text-navy-900">${item.cut.toFixed(1)}%</span>
+                                </div>
+                                <div class="border-l border-slate-200 pl-3">
+                                    <span class="text-[11px] text-slate-500 block">내 환산 백분위</span>
+                                    <span class="text-sm font-black ${ev.effectiveScore >= item.cut ? 'text-emerald-600' : 'text-amber-600'}">
+                                        ${ev.effectiveScore.toFixed(1)}%
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Weighting & Tags -->
+                            <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-navy-900/5 text-navy-800">
+                                    <i class="fa-solid fa-sliders text-[10px] mr-1"></i>${item.weightText}
+                                </span>
+                                ${item.tags.includes('군이동') ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">⚡2027변수</span>' : ''}
+                                ${item.tags.includes('무전공') ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800">🎓무전공</span>' : ''}
+                            </div>
+
+                            <!-- Reverse Strategy Point -->
+                            <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-100 text-xs text-slate-700 leading-relaxed mb-3">
+                                <span class="font-extrabold text-emerald-800 block mb-0.5">
+                                    <i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>인생역전 공략 포인트
+                                </span>
+                                ${item.reversePoint}
+                            </div>
+                        </div>
+
+                        <!-- Bottom: Probability Gauge & Add Button -->
+                        <div class="pt-3 border-t border-slate-100">
+                            <div class="flex items-center justify-between text-xs mb-1.5">
+                                <span class="font-bold text-slate-600">내 성적 합격 예측률</span>
+                                <span class="font-black text-navy-900">${ev.prob}%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-3">
+                                <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${ev.prob}%"></div>
+                            </div>
+
+                            <button onclick="togglePortfolioItem('${item.id}')" class="w-full py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition ${
+                                isSelected
+                                ? 'bg-emerald-600 text-white shadow-sm'
+                                : 'bg-navy-900 hover:bg-navy-800 text-white'
+                            }">
+                                <i class="fa-solid ${isSelected ? 'fa-check' : 'fa-plus'}"></i>
+                                <span>${isSelected ? `${item.group}군 포트폴리오 선택됨 (해제)` : `${item.group}군 원서 포트폴리오 담기`}</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 5. Portfolio Management (가 / 나 / 다 3 Cards)
+        // =========================================================================
+        function togglePortfolioItem(id) {
+            const item = ADMISSIONS_DATA.find(d => d.id === id);
+            if (!item) return;
+
+            if (state.portfolio[item.group]?.id === id) {
+                state.portfolio[item.group] = null;
+                showToast(`${item.group}군에서 ${item.univ} 제거됨`, 'info');
+            } else {
+                state.portfolio[item.group] = item;
+                showToast(`${item.group}군 원서로 [${item.univ} ${item.dept}] 선택!`, 'success');
+            }
+
+            renderPortfolioSlots();
+            renderCards();
+        }
+
+        function removePortfolioGroup(group) {
+            state.portfolio[group] = null;
+            renderPortfolioSlots();
+            renderCards();
+        }
+
+        function clearPortfolio() {
+            state.portfolio = { '가': null, '나': null, '다': null };
+            renderPortfolioSlots();
+            renderCards();
+            showToast('가·나·다군 포트폴리오가 초기화되었습니다.', 'info');
+        }
+
+        function autoRecommendPortfolio() {
+            const groups = ['가', '나', '다'];
+            // Target strategy: 가군 = 상향/소신(40~62%), 나군 = 적정(60~78%), 다군 = 안정/다군역전(72~92%)
+            const targetProbs = { '가': 52, '나': 68, '다': 82 };
+
+            groups.forEach(g => {
+                const candidates = ADMISSIONS_DATA
+                    .filter(item => item.group === g && (item.track === state.track || item.track === 'free'))
+                    .map(item => ({ item, eval: evaluateUniversity(item) }))
+                    .sort((a, b) => Math.abs(a.eval.prob - targetProbs[g]) - Math.abs(b.eval.prob - targetProbs[g]));
+
+                if (candidates.length > 0) {
+                    state.portfolio[g] = candidates[0].item;
+                }
+            });
+
+            renderPortfolioSlots();
+            renderCards();
+            showToast('내 성적 패턴에 맞춘 [상향-적정-안정] 3장 조합이 완성되었습니다!', 'success');
+        }
+
+        function renderPortfolioSlots() {
+            const groups = ['가', '나', '다'];
+            let selectedCount = 0;
+            const evals = [];
+
+            groups.forEach(g => {
+                const slotEl = document.getElementById(`slot-${g}`);
+                const item = state.portfolio[g];
+                const badgeClass = g === '가' ? 'bg-indigo-600 text-white' :
+                                   g === '나' ? 'bg-emerald-600 text-white' :
+                                   'bg-amber-400 text-navy-950';
+
+                if (!item) {
+                    slotEl.className = 'rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-4 flex flex-col justify-between min-h-[168px] transition';
+                    slotEl.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg ${badgeClass} text-xs font-extrabold">${g}군 원서</span>
+                            <span class="text-xs text-slate-400">미선택</span>
+                        </div>
+                        <div class="my-auto text-center py-4">
+                            <p class="text-xs text-slate-500">아래 배치표에서 <strong>${g}군</strong> 대학을<br>'포트폴리오 담기'로 추가하세요.</p>
+                        </div>
+                    `;
+                } else {
+                    selectedCount++;
+                    const ev = evaluateUniversity(item);
+                    evals.push({ group: g, item, ev });
+
+                    slotEl.className = 'rounded-2xl border-2 border-navy-800 bg-white p-4 shadow-sm flex flex-col justify-between min-h-[168px] transition';
+                    slotEl.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-lg ${badgeClass} text-xs font-extrabold">${g}군</span>
+                                    <span class="px-2 py-0.5 rounded text-[11px] font-bold border ${ev.levelBadgeClass}">${ev.levelLabel}</span>
+                                </div>
+                                <button onclick="removePortfolioGroup('${g}')" class="text-slate-400 hover:text-rose-500 text-xs p-1" title="제거">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                            <div class="mt-2.5">
+                                <div class="text-xs font-bold text-slate-500">${item.univ}</div>
+                                <div class="text-sm font-extrabold text-navy-900 line-clamp-1">${item.dept}</div>
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="text-slate-500">컷 <strong>${item.cut}%</strong> / 내점수 <strong>${ev.effectiveScore.toFixed(1)}%</strong></span>
+                            <span class="font-black text-emerald-600">합격 ${ev.prob}%</span>
+                        </div>
+                    `;
+                }
+            });
+
+            document.getElementById('header-portfolio-count').textContent = selectedCount;
+            const feedbackEl = document.getElementById('portfolio-feedback-text');
+            const reportBtn = document.getElementById('view-full-report-btn');
+
+            if (selectedCount === 0) {
+                feedbackEl.innerHTML = '가·나·다군 원서 3장을 모두 채우면 <strong>상향(역전) - 적정 - 안정</strong> 조합의 합격 시너지 리포트가 생성됩니다.';
+                reportBtn.disabled = true;
+            } else if (selectedCount < 3) {
+                feedbackEl.innerHTML = `현재 <strong>${selectedCount}장의 원서</strong>가 선택되었습니다. 나머지 ${3 - selectedCount}개 군을 채워 3패 없는 완벽한 포트폴리오를 완성하세요.`;
+                reportBtn.disabled = false;
+            } else {
+                // Full 3 cards balance check
+                const maxProb = Math.max(...evals.map(e => e.ev.prob));
+                const minProb = Math.min(...evals.map(e => e.ev.prob));
+                if (maxProb >= 75 && minProb <= 62) {
+                    feedbackEl.innerHTML = `<span class="text-emerald-300 font-bold">[최적의 황금 밸런스!]</span> 안정 카드(합격 ${maxProb}%)를 확보한 상태에서 상향 역전 카드(합격 ${minProb}%)까지 공격적으로 노리는 이상적인 3장 조합입니다.`;
+                } else if (maxProb < 60) {
+                    feedbackEl.innerHTML = `<span class="text-amber-300 font-bold">[초공격적 올인 조합 주의]</span> 3장 모두 합격 예측률이 60% 미만입니다. 최소 1개 군(특히 다군 또는 나군)에는 75% 이상 안정 카드를 배치하는 것을 권장합니다.`;
+                } else {
+                    feedbackEl.innerHTML = `<span class="text-sky-300 font-bold">[안정 중심 실리 조합]</span> 합격 안정성이 매우 높습니다. 원서 1장은 한 단계 위 대학(군 이동·신설학과)으로 상향하여 인생역전을 노려보세요!`;
+                }
+                reportBtn.disabled = false;
+            }
+        }
+
+        // =========================================================================
+        // 6. Controls & Interactive Handlers
+        // =========================================================================
+        function syncScore(subject, val) {
+            let num = parseInt(val, 10);
+            if (isNaN(num)) num = 75;
+            num = Math.max(60, Math.min(100, num));
+
+            state[subject] = num;
+            document.getElementById(`${subject}-slider`).value = num;
+            document.getElementById(`${subject}-input`).value = num;
+            updateDashboard();
+        }
+
+        function setTrack(track) {
+            state.track = track;
+            document.querySelectorAll('.track-btn').forEach(btn => {
+                if (btn.dataset.track === track) {
+                    btn.className = 'track-btn py-2 px-2 rounded-lg text-xs font-extrabold bg-navy-900 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'track-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition';
+                }
+            });
+            updateDashboard();
+        }
+
+        function setEnglish(grade) {
+            state.eng = grade;
+            document.querySelectorAll('.eng-btn').forEach(btn => {
+                if (parseInt(btn.dataset.eng, 10) === grade) {
+                    btn.className = 'eng-btn py-2 rounded-lg text-xs font-extrabold bg-emerald-600 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'eng-btn py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition';
+                }
+            });
+            updateDashboard();
+        }
+
+        function setGroupFilter(group) {
+            state.groupFilter = group;
+            document.querySelectorAll('.group-tab').forEach(btn => {
+                if (btn.dataset.group === group) {
+                    btn.className = 'group-tab px-3 py-1.5 rounded-lg text-xs font-extrabold bg-navy-900 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'group-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition';
+                }
+            });
+            renderCards();
+        }
+
+        function toggleTagFilter(tag) {
+            state.tagFilter = tag;
+            document.querySelectorAll('.tag-btn').forEach(btn => {
+                if (btn.dataset.tag === tag) {
+                    btn.className = 'tag-btn px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shrink-0';
+                } else {
+                    btn.className = 'tag-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0';
+                }
+            });
+            renderCards();
+        }
+
+        function applyPreset(type) {
+            if (type === 'nature_math') {
+                setTrack('natural');
+                syncScore('kor', 86);
+                syncScore('math', 94);
+                syncScore('inq', 85);
+                setEnglish(2);
+                showToast('자연계 수학 강점형(평백 88.33) 예시가 적용되었습니다.', 'success');
+            } else if (type === 'human_kor') {
+                setTrack('humanities');
+                syncScore('kor', 94);
+                syncScore('math', 84);
+                syncScore('inq', 89);
+                setEnglish(2);
+                showToast('인문계 국어 강점형(평백 89.00) 예시가 적용되었습니다.', 'success');
+            } else if (type === 'mid_tier') {
+                setTrack('free');
+                syncScore('kor', 81);
+                syncScore('math', 84);
+                syncScore('inq', 81);
+                setEnglish(3);
+                showToast('3등급대 통합·무전공 역전형(평백 82.00) 예시가 적용되었습니다.', 'success');
+            }
+        }
+
+        function scrollToPortfolio() {
+            document.getElementById('portfolio-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 7. Modals & Report Generation
+        // =========================================================================
+        function openModal(id) {
+            if (id === 'strategy-modal') {
+                const profile = analyzeStudentProfile();
+                document.getElementById('modal-user-highlight').innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-extrabold text-emerald-700">현재 입력 성적 맞춤 진단</span>
+                            <h4 class="font-extrabold text-base text-navy-900 mt-0.5">${profile.patternTitle} (평백 ${profile.avg.toFixed(2)} / 영어 ${state.eng}등급)</h4>
+                        </div>
+                        <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">맞춤 가중치 적용 중</span>
+                    </div>
+                    <p class="text-xs text-slate-700 mt-2 leading-relaxed">${profile.patternDesc}</p>
+                `;
+            }
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function openReportModal() {
+            const profile = analyzeStudentProfile();
+            const groups = ['가', '나', '다'];
+            const cardsHtml = groups.map(g => {
+                const item = state.portfolio[g];
+                if (!item) {
+                    return `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-500"><strong>${g}군:</strong> 아직 선택된 대학이 없습니다.</div>`;
+                }
+                const ev = evaluateUniversity(item);
+                return `
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-black text-navy-900">[${g}군] ${item.univ} - ${item.dept}</span>
+                            <span class="px-2 py-0.5 rounded text-xs font-bold border ${ev.levelBadgeClass}">${ev.levelLabel} (예측 ${ev.prob}%)</span>
+                        </div>
+                        <div class="mt-2 grid grid-cols-3 gap-2 text-xs bg-white p-2.5 rounded-xl border border-slate-200/70">
+                            <div><span class="text-slate-400 block">2027 배치컷</span><strong>${item.cut.toFixed(1)}%</strong></div>
+                            <div><span class="text-slate-400 block">내 환산점수</span><strong class="text-emerald-600">${ev.effectiveScore.toFixed(1)}%</strong></div>
+                            <div><span class="text-slate-400 block">반영비 보너스</span><strong>${ev.ratioBonus >= 0 ? '+' : ''}${ev.ratioBonus.toFixed(2)}%p</strong></div>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed"><strong>핵심 전략:</strong> ${item.reversePoint}</p>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('report-modal-body').innerHTML = `
+                <div class="p-4 rounded-2xl bg-navy-900 text-white">
+                    <div class="text-xs text-emerald-400 font-bold">수험생 성적 프로파일 요약</div>
+                    <div class="text-base font-extrabold mt-1">
+                        국어 ${state.kor}% · 수학 ${state.math}% · 탐구 ${state.inq}% (평균 ${profile.avg.toFixed(2)}%) / 영어 ${state.eng}등급
+                    </div>
+                    <div class="text-xs text-slate-300 mt-1">유형 판정: <strong class="text-amber-300">${profile.patternTitle}</strong></div>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="font-extrabold text-navy-900 text-sm">가·나·다군 원서 배치 상세 분석</h4>
+                    ${cardsHtml}
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+                    <strong><i class="fa-solid fa-triangle-exclamation text-amber-600 mr-1"></i>최종 원서 접수 전 체크리스트:</strong>
+                    1) 수시 이월인원 발표 직후 모집인원이 20% 이상 증가한 학과는 최종 컷이 0.8~1.5%p 하락할 가능성이 높습니다.
+                    2) 다군 지원 대학은 최초합격 발표 후 추가합격(전화찬스 포함) 일정까지 반드시 확인하세요.
+                </div>
+            `;
+
+            openModal('report-modal');
+        }
+
+        function copyReportText() {
+            const profile = analyzeStudentProfile();
+            const groups = ['가', '나', '다'];
+            let text = `[2027 정시 인생역전 컨설팅 리포트]\n`;
+            text += `- 성적: 국어 ${state.kor}% / 수학 ${state.math}% / 탐구 ${state.inq}% (평백 ${profile.avg.toFixed(2)}%) / 영어 ${state.eng}등급\n`;
+            text += `- 진단유형: ${profile.patternTitle}\n\n`;
+
+            groups.forEach(g => {
+                const item = state.portfolio[g];
+                if (item) {
+                    const ev = evaluateUniversity(item);
+                    text += `[${g}군] ${item.univ} ${item.dept} | 컷: ${item.cut}% | 내환산: ${ev.effectiveScore.toFixed(1)}% | 합격예측: ${ev.prob}% (${ev.levelLabel})\n`;
+                } else {
+                    text += `[${g}군] 미선택\n`;
+                }
+            });
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            showToast('컨설팅 리포트가 클립보드에 복사되었습니다!', 'success');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = type === 'success' ? 'bg-navy-900 border-emerald-500 text-white' : 'bg-slate-800 border-slate-600 text-slate-100';
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border-l-4 ${bg} shadow-xl text-xs font-bold flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-circle-info text-sky-400'}"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // =========================================================================
+        // 8. Initialization
+        // =========================================================================
+        window.onload = function () {
+            initRadarChart();
+            updateDashboard();
+        };
+    </script>
+</body>
+</html>
